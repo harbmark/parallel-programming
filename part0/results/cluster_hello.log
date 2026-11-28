@@ -1,0 +1,13 @@
+# date=2026-11-28T11:12:08+00:00
+# hello binary ~/heat/hello sha256=d72a9d254ef983befb10cb213d6fbd57c45032cb85268e506a1b4a28889624b4 (identical on mark, matheos, maroun)
+# command: mpirun --hostfile docs/hosts -np 3 --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self --mca mpi_yield_when_idle 1 hostname
+mark
+matheos
+Maroun
+# command: mpirun --hostfile docs/hosts -np 6 --map-by node --mca oob_tcp_if_include tailscale0 --mca btl_tcp_if_include tailscale0 --mca btl tcp,self --mca mpi_yield_when_idle 1 /home/mpi/heat/hello
+rank 3 of 6 on mark
+rank 0 of 6 on mark
+rank 2 of 6 on Maroun
+rank 5 of 6 on Maroun
+rank 1 of 6 on matheos
+rank 4 of 6 on matheos

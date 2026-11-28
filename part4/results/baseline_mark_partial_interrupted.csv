@@ -1,0 +1,4 @@
+# host=mark date=2026-11-28T12:40:37Z steps=500 case=1 plugged_in=y power_mode=performance load=0.03 0.03 0.01
+host,N,steps,repeat,t_total_s,t_comp_s
+mark,512,500,1,0.060555313,0.060555313
+mark,512,500,2,0.059799161,0.059799161

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="sans-serif" font-size="13">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <text x="20" y="24" font-size="15" font-weight="bold">1D strips, N = 8, P = 3 (rows j = 0..8, row 8 at the top)</text>
+
+  <text x="20" y="60">row 8</text>  <rect x="75" y="40"  width="150" height="30" fill="#dddddd" stroke="#333"/>
+  <text x="100" y="60">boundary</text>
+  <text x="20" y="92">row 7</text>  <rect x="75" y="72"  width="150" height="30" fill="#ffe3b8" stroke="#333"/>
+  <text x="100" y="92">rank 2</text>
+  <text x="20" y="124">row 6</text> <rect x="75" y="104" width="150" height="30" fill="#ffe3b8" stroke="#333"/>
+  <text x="100" y="124">rank 2</text>
+  <text x="20" y="156">row 5</text> <rect x="75" y="136" width="150" height="30" fill="#d5f0d0" stroke="#333"/>
+  <text x="100" y="156">rank 1</text>
+  <text x="20" y="188">row 4</text> <rect x="75" y="168" width="150" height="30" fill="#d5f0d0" stroke="#333"/>
+  <text x="100" y="188">rank 1</text>
+  <text x="20" y="220">row 3</text> <rect x="75" y="200" width="150" height="30" fill="#cfe8ff" stroke="#333"/>
+  <text x="100" y="220">rank 0</text>
+  <text x="20" y="252">row 2</text> <rect x="75" y="232" width="150" height="30" fill="#cfe8ff" stroke="#333"/>
+  <text x="100" y="252">rank 0</text>
+  <text x="20" y="284">row 1</text> <rect x="75" y="264" width="150" height="30" fill="#cfe8ff" stroke="#333"/>
+  <text x="100" y="284">rank 0</text>
+  <text x="20" y="316">row 0</text> <rect x="75" y="296" width="150" height="30" fill="#dddddd" stroke="#333"/>
+  <text x="100" y="316">boundary</text>
+
+  <line x1="285" y1="215" x2="285" y2="183" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="305" y1="183" x2="305" y2="215" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="330" y="190">up: row 3 goes into rank 1's lower ghost</text>
+  <text x="330" y="210">down: row 4 goes into rank 0's upper ghost</text>
+
+  <line x1="285" y1="151" x2="285" y2="119" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="305" y1="119" x2="305" y2="151" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="330" y="126">up: row 5 goes into rank 2's lower ghost</text>
+  <text x="330" y="146">down: row 6 goes into rank 1's upper ghost</text>
+
+  <text x="250" y="60">rank 2's upper ghost = row 8 (boundary, MPI_PROC_NULL)</text>
+  <text x="250" y="316">rank 0's lower ghost = row 0 (boundary, MPI_PROC_NULL)</text>
+
+  <text x="20" y="362">Each rank stores its owned rows plus 2 ghost rows (nlocal + 2 rows of N + 1 doubles).</text>
+  <text x="20" y="382">Each arrow is one MPI_Sendrecv of N + 1 = 9 contiguous doubles, no packing.</text>
+</svg>

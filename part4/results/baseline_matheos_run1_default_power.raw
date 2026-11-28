@@ -1,0 +1,15 @@
+decomp=serial P=1 case=1 N=512 steps=500 r=0.2 T=0.000381469726562 t_total=0.106447709 t_comp=0.106447709 t_comm=0
+decomp=serial P=1 case=1 N=512 steps=500 r=0.2 T=0.000381469726562 t_total=0.117353894 t_comp=0.117353894 t_comm=0
+decomp=serial P=1 case=1 N=512 steps=500 r=0.2 T=0.000381469726562 t_total=0.117450962 t_comp=0.117450962 t_comm=0
+decomp=serial P=1 case=1 N=1024 steps=500 r=0.2 T=9.53674316406e-05 t_total=0.779280624 t_comp=0.779280624 t_comm=0
+decomp=serial P=1 case=1 N=1024 steps=500 r=0.2 T=9.53674316406e-05 t_total=0.34859673 t_comp=0.34859673 t_comm=0
+decomp=serial P=1 case=1 N=1024 steps=500 r=0.2 T=9.53674316406e-05 t_total=0.652399521 t_comp=0.652399521 t_comm=0
+decomp=serial P=1 case=1 N=2048 steps=500 r=0.2 T=2.38418579102e-05 t_total=4.608648687 t_comp=4.608648687 t_comm=0
+decomp=serial P=1 case=1 N=2048 steps=500 r=0.2 T=2.38418579102e-05 t_total=5.247834856 t_comp=5.247834856 t_comm=0
+decomp=serial P=1 case=1 N=2048 steps=500 r=0.2 T=2.38418579102e-05 t_total=4.45723894 t_comp=4.45723894 t_comm=0
+decomp=serial P=1 case=1 N=4096 steps=500 r=0.2 T=5.96046447754e-06 t_total=17.28390273 t_comp=17.28390273 t_comm=0
+decomp=serial P=1 case=1 N=4096 steps=500 r=0.2 T=5.96046447754e-06 t_total=18.149004072 t_comp=18.149004072 t_comm=0
+decomp=serial P=1 case=1 N=4096 steps=500 r=0.2 T=5.96046447754e-06 t_total=17.577324083 t_comp=17.577324083 t_comm=0
+decomp=serial P=1 case=1 N=8192 steps=500 r=0.2 T=1.49011611938e-06 t_total=69.935051781 t_comp=69.935051781 t_comm=0
+decomp=serial P=1 case=1 N=8192 steps=500 r=0.2 T=1.49011611938e-06 t_total=88.955424642 t_comp=88.955424642 t_comm=0
+decomp=serial P=1 case=1 N=8192 steps=500 r=0.2 T=1.49011611938e-06 t_total=70.135105463 t_comp=70.135105463 t_comm=0

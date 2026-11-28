@@ -1,0 +1,2 @@
+configuration,processes,steps,N,r,T,t_total,t_comp,t_comm,err_inf,err_l2h
+matheos2_mark1_maroun1,4,100,64,0.2,0.0048828125,263.459731401,0.000338406999945,263.459522218,2.46165008374e-05,1.23082504187e-05

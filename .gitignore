@@ -1,0 +1,17 @@
+/heat
+/heat_mpi_1d
+/heat_mpi_1d_debug
+part0/benchmarks/hello
+part0/benchmarks/pingpong
+part0/benchmarks/pingpong_16mb
+old/**/*_binary
+*.bak
+*.orig
+*.tar.gz
+__pycache__/
+old/**/*.bin
+/heat_mpi_2d
+/part4/bin/
+/part4/heat
+old/part0/before_step6_refinement/benchmarks/pingpong
+old/part0/before_step6_refinement/benchmarks/pingpong_16mb

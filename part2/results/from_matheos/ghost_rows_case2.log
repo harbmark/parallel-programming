@@ -1,0 +1,19 @@
+=== CASE 2: N=8 P=2 ===
+GHOST_DEBUG rank=0 first_row=1 local_rows=4
+  lower ghost: 1 1 1 1 1 1 1 1 1
+  upper ghost: 0 0 0 0 0 0 0 0 0
+decomp=1d P=2 case=2 N=8 steps=1 r=0.2 T=0.003125 t_total=0.000113793 t_comp=6.29e-07 t_comm=0.000113061
+GHOST_DEBUG rank=1 first_row=5 local_rows=3
+  lower ghost: 0 0 0 0 0 0 0 0 0
+  upper ghost: 1 1 1 1 1 1 1 1 1
+=== CASE 2: N=8 P=3 ===
+GHOST_DEBUG rank=0 first_row=1 local_rows=3
+  lower ghost: 1 1 1 1 1 1 1 1 1
+  upper ghost: 0 0 0 0 0 0 0 0 0
+GHOST_DEBUG rank=1 first_row=4 local_rows=2
+  lower ghost: 0 0 0 0 0 0 0 0 0
+  upper ghost: 0 0 0 0 0 0 0 0 0
+GHOST_DEBUG rank=2 first_row=6 local_rows=2
+  lower ghost: 0 0 0 0 0 0 0 0 0
+  upper ghost: 1 1 1 1 1 1 1 1 1
+decomp=1d P=3 case=2 N=8 steps=1 r=0.2 T=0.003125 t_total=0.000528711 t_comp=9.41e-07 t_comm=0.000527568

@@ -1,0 +1,20 @@
+2026-11-20T15:43:08+00:00
+100.73.175.99  heat-mark    harbmark@      linux  idle, tx 164916 rx 153884  
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  idle, tx 42924 rx 40724    
+decomp=1d P=4 case=V N=64 steps=100 r=0.2 T=0.0048828125 t_total=14.942490148 t_comp=0.001563198 t_comm=14.942170078 err_inf=2.46165008374e-05 err_l2h=1.23082504187e-05
+2026-11-20T15:44:07+00:00
+100.73.175.99  heat-mark    harbmark@      linux  active; direct 91.197.47.141:49179, tx 244088 rx 240872  
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 178.135.18.79:1601, tx 55320 rx 52128     
+decomp=1d P=4 case=V N=64 steps=100 r=0.2 T=0.0048828125 t_total=9.428801216 t_comp=0.000232942000005 t_comm=9.428591235 err_inf=2.46165008374e-05 err_l2h=1.23082504187e-05
+2026-11-20T15:44:55+00:00
+100.73.175.99  heat-mark    harbmark@      linux  active; direct 91.197.47.141:49179, tx 320672 rx 320088  
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 178.135.18.79:1601, tx 67520 rx 63216     
+decomp=1d P=4 case=V N=64 steps=100 r=0.2 T=0.0048828125 t_total=8.085079795 t_comp=0.000673077000002 t_comm=8.084906258 err_inf=2.46165008374e-05 err_l2h=1.23082504187e-05
+2026-11-20T15:45:32+00:00
+100.73.175.99  heat-mark    harbmark@      linux  active; direct 91.197.47.141:49179, tx 403816 rx 398824  
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 178.135.18.79:1601, tx 79624 rx 74432     
+decomp=1d P=4 case=V N=64 steps=100 r=0.2 T=0.0048828125 t_total=8.15717021 t_comp=0.000317766999998 t_comm=8.156673942 err_inf=2.46165008374e-05 err_l2h=1.23082504187e-05
+2026-11-20T15:46:21+00:00
+100.73.175.99  heat-mark    harbmark@      linux  active; direct 91.197.47.141:49179, tx 481116 rx 476020  
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 178.135.18.79:1601, tx 92436 rx 85836     
+decomp=1d P=4 case=V N=64 steps=100 r=0.2 T=0.0048828125 t_total=8.163828744 t_comp=0.000586641999999 t_comm=8.163058659 err_inf=2.46165008374e-05 err_l2h=1.23082504187e-05

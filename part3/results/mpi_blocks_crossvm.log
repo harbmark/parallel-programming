@@ -1,0 +1,35 @@
+# part3/scripts/run_crossvm.sh  2026-11-21T15:03:08+00:00  host=matheos
+# local binary:
+87d2e3fe82c06f76648670835b0a9762f414f772dfc128025c9f848ddbc1baa1  heat_mpi_2d
+# heat-mark binary:
+87d2e3fe82c06f76648670835b0a9762f414f772dfc128025c9f848ddbc1baa1  /home/mpi/heat-mpi/heat_mpi_2d
+# heat-maroun binary:
+87d2e3fe82c06f76648670835b0a9762f414f772dfc128025c9f848ddbc1baa1  /home/mpi/heat-mpi/heat_mpi_2d
+# hostfile:
+matheos slots=4
+heat-mark slots=4
+heat-maroun slots=4
+# steps=100, --map-by node
+# placement for P=6 (ranks per VM):
+      2 mark
+      2 Maroun
+      2 matheos
+PASS case=1 N=12 P=4
+PASS case=1 N=12 P=6
+PASS case=1 N=12 P=8
+PASS case=1 N=65 P=4
+PASS case=1 N=65 P=6
+PASS case=1 N=65 P=8
+PASS case=2 N=12 P=4
+PASS case=2 N=12 P=6
+PASS case=2 N=12 P=8
+PASS case=2 N=65 P=4
+PASS case=2 N=65 P=6
+PASS case=2 N=65 P=8
+PASS case=V N=12 P=4
+PASS case=V N=12 P=6
+PASS case=V N=12 P=8
+PASS case=V N=65 P=4
+PASS case=V N=65 P=6
+PASS case=V N=65 P=8
+pass=18 fail=0

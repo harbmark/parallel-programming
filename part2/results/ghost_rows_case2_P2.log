@@ -1,0 +1,7 @@
+GHOST_DEBUG rank=0 first_row=1 local_rows=4
+  lower ghost: 1 1 1 1 1 1 1 1 1
+  upper ghost: 0 0 0 0 0 0 0 0 0
+decomp=1d P=2 case=2 N=8 steps=1 r=0.2 T=0.003125 t_total=9.7327e-05 t_comp=1.06e-07 t_comm=9.7091e-05
+GHOST_DEBUG rank=1 first_row=5 local_rows=3
+  lower ghost: 0 0 0 0 0 0 0 0 0
+  upper ghost: 1 1 1 1 1 1 1 1 1

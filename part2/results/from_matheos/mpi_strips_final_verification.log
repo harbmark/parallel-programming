@@ -1,0 +1,8 @@
+=== MPI 1D STRIPS VERIFICATION ===
+2026-11-20T16:09:25+00:00
+Local correctness PASS count:
+48
+Three-VM executable SHA-256:
+d8c48bcaa10246250dff3f78266eae615e6a403735b79013270b1bb90345d963  heat_mpi_1d
+Three-VM binary comparison:
+PASS: Three-VM output byte-for-byte identical

@@ -1,0 +1,13 @@
+
+CXX = g++
+CXXFLAGS = -std=c++17 -O3 -ffp-contract=off -Wall -Wextra
+
+all: heat
+
+heat: src/heat_serial.cpp
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+clean:
+	rm -f heat
+
+.PHONY: all clean

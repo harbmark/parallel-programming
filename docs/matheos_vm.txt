@@ -1,0 +1,8 @@
+Hostname: matheos
+OS: Ubuntu 24.04.5 LTS
+Host CPU: Intel Core i7-13620H
+VM vCPUs: 4
+VM RAM: 4 GB
+Hypervisor: VirtualBox
+MPI: Open MPI 4.1.6
+Network: Tailscale

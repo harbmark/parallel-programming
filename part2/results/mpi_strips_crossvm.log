@@ -1,0 +1,40 @@
+# run_crossvm.sh  2026-11-21T12:29:40+00:00  host=matheos
+# local binary:
+897066344b3a28968c689140b716ae96d0ee6f9914160d71047a603fff41e54a  heat_mpi_1d
+# heat-mark binary:
+897066344b3a28968c689140b716ae96d0ee6f9914160d71047a603fff41e54a  /home/mpi/heat-mpi/heat_mpi_1d
+# heat-maroun binary:
+897066344b3a28968c689140b716ae96d0ee6f9914160d71047a603fff41e54a  /home/mpi/heat-mpi/heat_mpi_1d
+# hostfile:
+matheos slots=4
+heat-mark slots=4
+heat-maroun slots=4
+# steps=100, --map-by node (ranks dealt one per VM in turn)
+PASS case=1 N=9 P=2
+PASS case=1 N=9 P=3
+PASS case=1 N=9 P=4
+PASS case=1 N=12 P=2
+PASS case=1 N=12 P=3
+PASS case=1 N=12 P=4
+PASS case=1 N=65 P=2
+PASS case=1 N=65 P=3
+PASS case=1 N=65 P=4
+PASS case=2 N=9 P=2
+PASS case=2 N=9 P=3
+PASS case=2 N=9 P=4
+PASS case=2 N=12 P=2
+PASS case=2 N=12 P=3
+PASS case=2 N=12 P=4
+PASS case=2 N=65 P=2
+PASS case=2 N=65 P=3
+PASS case=2 N=65 P=4
+PASS case=V N=9 P=2
+PASS case=V N=9 P=3
+PASS case=V N=9 P=4
+PASS case=V N=12 P=2
+PASS case=V N=12 P=3
+PASS case=V N=12 P=4
+PASS case=V N=65 P=2
+PASS case=V N=65 P=3
+PASS case=V N=65 P=4
+pass=27 fail=0

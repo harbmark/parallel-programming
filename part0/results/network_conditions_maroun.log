@@ -1,0 +1,22 @@
+=== local_maroun : BEFORE ===
+2026-11-27T19:37:44+00:00
+Host: maroun
+Network: Wi-Fi
+Power: yes
+Idle confirmation: yes
+=== Tailscale status ===
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  -                                                       
+100.73.175.99  heat-mark    harbmark@      linux  idle, tx 117840 rx 231784                               
+100.102.89.31  matheos      Matheostouma@  linux  active; direct 91.197.46.24:53120, tx 142832 rx 146688  
+
+=== local_maroun : AFTER ===
+2026-11-27T19:37:49+00:00
+Host: maroun
+Network: Wi-Fi
+Power: yes
+Idle confirmation: yes
+=== Tailscale status ===
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  -                                                       
+100.73.175.99  heat-mark    harbmark@      linux  idle, tx 117840 rx 231784                               
+100.102.89.31  matheos      Matheostouma@  linux  active; direct 91.197.46.24:53120, tx 149928 rx 153536  
+

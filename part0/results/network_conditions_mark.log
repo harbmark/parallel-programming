@@ -1,0 +1,514 @@
+=== local_mark : BEFORE ===
+2026-11-27T19:35:57+00:00
+Host: mark
+Network: Wi-Fi
+Power: yes
+Idle confirmation: yes
+=== Tailscale status ===
+100.73.175.99  heat-mark    harbmark@      linux  -                                         
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  idle, tx 227468 rx 105812                 
+100.102.89.31  matheos      Matheostouma@  linux  active; relay "par", tx 159040 rx 163216  
+
+=== local_mark : AFTER ===
+2026-11-27T19:35:58+00:00
+Host: mark
+Network: Wi-Fi
+Power: yes
+Idle confirmation: yes
+=== Tailscale status ===
+100.73.175.99  heat-mark    harbmark@      linux  -                                         
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  idle, tx 227468 rx 105812                 
+100.102.89.31  matheos      Matheostouma@  linux  active; relay "par", tx 163184 rx 166352  
+
+=== mark_maroun : BEFORE ===
+2026-11-27T21:28:03+00:00
+Host: mark
+Network: Wi-Fi
+Power: yes
+Idle confirmation: yes
+=== Tailscale status ===
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 203388 rx 163852  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== Tailscale ping ===
+pong from heat-maroun (100.64.227.85) via 185.127.127.139:59710 in 61ms
+
+=== mark_maroun : DURING ===
+2026-11-27T21:28:03+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 203388 rx 163852  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:28:33+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 254124 rx 212716  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:29:03+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 296812 rx 252780  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:29:33+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 339768 rx 293400  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:30:03+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 388256 rx 339016  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:30:33+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 434592 rx 382728  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:31:03+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 490704 rx 436680  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:31:33+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 552276 rx 495876  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:32:03+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 627452 rx 568500  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:32:33+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 722804 rx 661636  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:33:03+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                          
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 838052 rx 774500  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                          
+=== mark_maroun : DURING ===
+2026-11-27T21:33:33+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                           
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 1025336 rx 958832  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                           
+=== mark_maroun : DURING ===
+2026-11-27T21:34:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                            
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 1238408 rx 1168400  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                            
+=== mark_maroun : DURING ===
+2026-11-27T21:34:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                            
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 1725400 rx 1652032  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                            
+=== mark_maroun : DURING ===
+2026-11-27T21:35:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                            
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 3130360 rx 3032896  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                            
+=== mark_maroun : DURING ===
+2026-11-27T21:35:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                            
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 6234316 rx 6080844  
+100.102.89.31  matheos      Matheostouma@  linux  -                                                            
+=== mark_maroun : DURING ===
+2026-11-27T21:36:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 10446596 rx 10200812  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:36:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 14505708 rx 14190124  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:37:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 19193996 rx 18789708  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:37:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 24918224 rx 24422488  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:38:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 30226792 rx 29606664  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:38:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 37429072 rx 36645192  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:39:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 44905104 rx 43943832  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:39:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 51778436 rx 50640708  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:40:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 59314124 rx 58014228  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:40:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 67477308 rx 65959300  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:41:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 74994268 rx 73302644  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:41:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 82374288 rx 80515840  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 1m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:42:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 90409440 rx 88350176  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 2m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:42:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                              
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 95540544 rx 93369920  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 2m ago                                      
+=== mark_maroun : DURING ===
+2026-11-27T21:43:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                               
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 100911000 rx 98580880  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 3m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:43:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 106584948 rx 104133676  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 3m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:44:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 112185412 rx 109586524  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 4m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:44:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 118615668 rx 115939724  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 4m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:45:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 125004756 rx 122103260  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 5m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:45:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 130502480 rx 127509896  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 5m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:46:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 137104600 rx 133930184  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 6m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:46:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 142977008 rx 139720184  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 6m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:47:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 149781880 rx 146335880  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 7m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:47:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 156545836 rx 152957172  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 7m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:48:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 163369244 rx 159628964  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 8m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:48:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 170195964 rx 166303668  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 8m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:49:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 177271084 rx 173328388  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 9m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:49:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 184744392 rx 180658528  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 9m ago                                        
+=== mark_maroun : DURING ===
+2026-11-27T21:50:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 192614736 rx 188225408  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 10m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:50:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 200784680 rx 196110960  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 10m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:51:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 209032016 rx 204380624  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 11m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:51:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 219253116 rx 213856380  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 11m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:52:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 229816172 rx 224170188  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 12m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:52:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 242420764 rx 236714076  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 12m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:53:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 253564172 rx 247575420  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 13m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:53:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 265244968 rx 257918184  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 13m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:54:04+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 275948056 rx 268879208  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 14m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:54:34+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 287816616 rx 280245160  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 14m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:55:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 298267056 rx 289976040  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 15m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:55:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 310793452 rx 301370804  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 15m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:56:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 320284612 rx 309929508  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 16m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:56:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 329273524 rx 318688868  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 16m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:57:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 335211572 rx 325582468  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 17m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:57:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 342949256 rx 332508304  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 17m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:58:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 348819896 rx 337177952  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 18m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:58:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 358477384 rx 346371984  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 18m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:59:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 365678400 rx 354426080  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 19m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T21:59:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 369440540 rx 355668188  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 19m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:00:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 372243452 rx 360248428  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 20m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:00:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 380061836 rx 367858780  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 20m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:01:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 390771444 rx 378595052  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 21m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:01:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 398598096 rx 383276136  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 21m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:02:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 408394848 rx 395456776  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 22m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:02:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 418582992 rx 406124424  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 22m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:03:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 425766568 rx 406306360  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 23m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:03:35+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 427735612 rx 413872612  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 23m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:04:05+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 437436084 rx 424518388  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 24m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:05:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                               
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; relay "par", tx 446738124 rx 429809460  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 29m ago                      
+=== mark_maroun : DURING ===
+2026-11-27T22:05:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 456099032 rx 436014144  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 29m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:06:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 463891720 rx 443135648  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 30m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:06:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 474373216 rx 452352272  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 30m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:07:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 484535040 rx 461561568  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 31m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:07:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 493774348 rx 466631068  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 31m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:08:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 501603716 rx 479914556  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 32m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:08:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 510988284 rx 480181276  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 32m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:09:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 512988692 rx 490707676  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 33m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:09:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 519371792 rx 498339624  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 33m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:10:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 522883232 rx 498470392  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 34m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:10:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 531116344 rx 498714136  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 34m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:11:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 538073904 rx 516793624  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 35m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:11:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 546791164 rx 517038852  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 35m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:12:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 551075604 rx 527266164  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 36m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:12:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 559201076 rx 535279476  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 36m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:13:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 569573804 rx 536368244  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 37m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:13:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 576096360 rx 553592416  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 37m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:14:09+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 586428688 rx 553905856  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 38m ago                                       
+=== mark_maroun : DURING ===
+2026-11-27T22:14:39+00:00
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 588991424 rx 567211376  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 38m ago                                       
+=== mark_maroun : AFTER ===
+2026-11-27T22:14:44+00:00
+Host: mark
+Network: Wi-Fi
+Power: yes
+Idle confirmation: yes
+=== Tailscale status ===
+100.73.175.99  heat-mark    harbmark@      linux  -                                                                
+100.64.227.85  heat-maroun  hajjmaroun06@  linux  active; direct 185.127.127.139:59710, tx 589170104 rx 571898816  
+100.102.89.31  matheos      Matheostouma@  linux  offline, last seen 38m ago                                       
+=== Tailscale ping ===
+pong from heat-maroun (100.64.227.85) via 185.127.127.139:59710 in 44ms
+
+NOTE 2026-11-27T22:23:11+00:00: electricity went off during the mark_maroun run (exact time unknown). The run continued and completed. Whether the laptops were on battery or charger afterwards was not recorded. Maroun's side: unknown.

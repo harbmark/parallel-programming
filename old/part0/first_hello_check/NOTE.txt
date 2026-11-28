@@ -1,0 +1,1 @@
+First MPI check of Part 0 (18 Nov 2026): built from this C program as ~/heat/hello, run across the three VMs. Superseded by part0/benchmarks/hello.cpp.

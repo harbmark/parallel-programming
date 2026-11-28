@@ -1,0 +1,5 @@
+Pair                    ts (ms)    tw (ns/byte)      BW (MB/s)
+Local                    -0.046           0.126       7907.687
+Matheos-Mark           2080.819        1189.307          0.841
+Matheos-Maroun         -166.436        1219.476          0.820
+Mark-Maroun             224.040         473.552          2.112

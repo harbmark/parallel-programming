@@ -1,0 +1,109 @@
+decomp=serial P=1 case=1 N=8 steps=100 r=0.2 T=0.3125 t_total=5.888e-06 t_comp=5.888e-06 t_comm=0
+decomp=1d P=1 case=1 N=8 steps=100 r=0.2 T=0.3125 t_total=1.3952e-05 t_comp=6.181e-06 t_comm=3.239e-06
+PASS: case=1 N=8 P=1 byte-for-byte identical
+decomp=1d P=2 case=1 N=8 steps=100 r=0.2 T=0.3125 t_total=0.009093626 t_comp=4.353e-06 t_comm=0.009084957
+PASS: case=1 N=8 P=2 byte-for-byte identical
+decomp=1d P=3 case=1 N=8 steps=100 r=0.2 T=0.3125 t_total=0.018720741 t_comp=7.26299999998e-06 t_comm=0.018706756
+PASS: case=1 N=8 P=3 byte-for-byte identical
+decomp=1d P=4 case=1 N=8 steps=100 r=0.2 T=0.3125 t_total=0.039178655 t_comp=7.37000000001e-06 t_comm=0.03916439
+PASS: case=1 N=8 P=4 byte-for-byte identical
+decomp=serial P=1 case=1 N=9 steps=100 r=0.2 T=0.246913580247 t_total=6.8e-06 t_comp=6.8e-06 t_comm=0
+decomp=1d P=1 case=1 N=9 steps=100 r=0.2 T=0.246913580247 t_total=2.4043e-05 t_comp=1.0925e-05 t_comm=5.944e-06
+PASS: case=1 N=9 P=1 byte-for-byte identical
+decomp=1d P=2 case=1 N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.052314571 t_comp=8.13000000104e-06 t_comm=0.052298122
+PASS: case=1 N=9 P=2 byte-for-byte identical
+decomp=1d P=3 case=1 N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.000127179 t_comp=7.964e-06 t_comm=0.000111994
+PASS: case=1 N=9 P=3 byte-for-byte identical
+decomp=1d P=4 case=1 N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.002165154 t_comp=7.082e-06 t_comm=0.002152173
+PASS: case=1 N=9 P=4 byte-for-byte identical
+decomp=serial P=1 case=1 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=1.2962e-05 t_comp=1.2962e-05 t_comm=0
+decomp=1d P=1 case=1 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=2.4448e-05 t_comp=1.6583e-05 t_comm=3.231e-06
+PASS: case=1 N=17 P=1 byte-for-byte identical
+decomp=1d P=2 case=1 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=0.000104344 t_comp=1.7084e-05 t_comm=8.0012e-05
+PASS: case=1 N=17 P=2 byte-for-byte identical
+decomp=1d P=3 case=1 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=0.007160655 t_comp=9.227e-06 t_comm=0.007148228
+PASS: case=1 N=17 P=3 byte-for-byte identical
+decomp=1d P=4 case=1 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=0.229342364 t_comp=1.3506e-05 t_comm=0.229320215
+PASS: case=1 N=17 P=4 byte-for-byte identical
+decomp=serial P=1 case=1 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000294199 t_comp=0.000294199 t_comm=0
+decomp=1d P=1 case=1 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000279614 t_comp=0.000270827 t_comm=3.64e-06
+PASS: case=1 N=65 P=1 byte-for-byte identical
+decomp=1d P=2 case=1 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000306861 t_comp=0.000167094 t_comm=0.000133572
+PASS: case=1 N=65 P=2 byte-for-byte identical
+decomp=1d P=3 case=1 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.094753544 t_comp=0.000117874000001 t_comm=0.094632629
+PASS: case=1 N=65 P=3 byte-for-byte identical
+decomp=1d P=4 case=1 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.120420728 t_comp=9.0449e-05 t_comm=0.120325179
+PASS: case=1 N=65 P=4 byte-for-byte identical
+decomp=serial P=1 case=2 N=8 steps=100 r=0.2 T=0.3125 t_total=6.044e-06 t_comp=6.044e-06 t_comm=0
+decomp=1d P=1 case=2 N=8 steps=100 r=0.2 T=0.3125 t_total=1.353e-05 t_comp=5.876e-06 t_comm=3.157e-06
+PASS: case=2 N=8 P=1 byte-for-byte identical
+decomp=1d P=2 case=2 N=8 steps=100 r=0.2 T=0.3125 t_total=0.001251926 t_comp=4.312e-06 t_comm=0.00124297
+PASS: case=2 N=8 P=2 byte-for-byte identical
+decomp=1d P=3 case=2 N=8 steps=100 r=0.2 T=0.3125 t_total=0.049065884 t_comp=8.89200000003e-06 t_comm=0.049051744
+PASS: case=2 N=8 P=3 byte-for-byte identical
+decomp=1d P=4 case=2 N=8 steps=100 r=0.2 T=0.3125 t_total=0.100442332 t_comp=6.52600000049e-06 t_comm=0.10042777
+PASS: case=2 N=8 P=4 byte-for-byte identical
+decomp=serial P=1 case=2 N=9 steps=100 r=0.2 T=0.246913580247 t_total=1.0861e-05 t_comp=1.0861e-05 t_comm=0
+decomp=1d P=1 case=2 N=9 steps=100 r=0.2 T=0.246913580247 t_total=2.0106e-05 t_comp=1.0814e-05 t_comm=4.265e-06
+PASS: case=2 N=9 P=1 byte-for-byte identical
+decomp=1d P=2 case=2 N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.001146881 t_comp=4.353e-06 t_comm=0.001138196
+PASS: case=2 N=9 P=2 byte-for-byte identical
+decomp=1d P=3 case=2 N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.117484345 t_comp=8.79799999999e-06 t_comm=0.117467628
+PASS: case=2 N=9 P=3 byte-for-byte identical
+decomp=1d P=4 case=2 N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.075196438 t_comp=7.77800000001e-06 t_comm=0.075179996
+PASS: case=2 N=9 P=4 byte-for-byte identical
+decomp=serial P=1 case=2 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=2.2431e-05 t_comp=2.2431e-05 t_comm=0
+decomp=1d P=1 case=2 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=2.4423e-05 t_comp=1.6791e-05 t_comm=3.143e-06
+PASS: case=2 N=17 P=1 byte-for-byte identical
+decomp=1d P=2 case=2 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=9.1888e-05 t_comp=1.0428e-05 t_comm=7.6223e-05
+PASS: case=2 N=17 P=2 byte-for-byte identical
+decomp=1d P=3 case=2 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=0.000631526 t_comp=1.4341e-05 t_comm=0.000612856
+PASS: case=2 N=17 P=3 byte-for-byte identical
+decomp=1d P=4 case=2 N=17 steps=100 r=0.2 T=0.0692041522491 t_total=0.041855145 t_comp=1.2287e-05 t_comm=0.041834534
+PASS: case=2 N=17 P=4 byte-for-byte identical
+decomp=serial P=1 case=2 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000294594 t_comp=0.000294594 t_comm=0
+decomp=1d P=1 case=2 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.00023847 t_comp=0.000230043 t_comm=3.486e-06
+PASS: case=2 N=65 P=1 byte-for-byte identical
+decomp=1d P=2 case=2 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000309479 t_comp=0.000167514 t_comm=0.00013482
+PASS: case=2 N=65 P=2 byte-for-byte identical
+decomp=1d P=3 case=2 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.027226354 t_comp=0.000118436 t_comm=0.027105564
+PASS: case=2 N=65 P=3 byte-for-byte identical
+decomp=1d P=4 case=2 N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.031309049 t_comp=8.698e-05 t_comm=0.031214265
+PASS: case=2 N=65 P=4 byte-for-byte identical
+decomp=serial P=1 case=V N=8 steps=100 r=0.2 T=0.3125 t_total=6.021e-06 t_comp=6.021e-06 t_comm=0 err_inf=0.000226477533088 err_l2h=0.000113238766544
+decomp=1d P=1 case=V N=8 steps=100 r=0.2 T=0.3125 t_total=2.3264e-05 t_comp=1.0239e-05 t_comm=5.861e-06 err_inf=0.000226477533088 err_l2h=0.000113238766544
+PASS: case=V N=8 P=1 byte-for-byte identical
+decomp=1d P=2 case=V N=8 steps=100 r=0.2 T=0.3125 t_total=0.017247077 t_comp=8.571e-06 t_comm=0.017231613 err_inf=0.000226477533088 err_l2h=0.000113238766544
+PASS: case=V N=8 P=2 byte-for-byte identical
+decomp=1d P=3 case=V N=8 steps=100 r=0.2 T=0.3125 t_total=0.004721654 t_comp=3.919e-06 t_comm=0.004713483 err_inf=0.000226477533088 err_l2h=0.000113238766544
+PASS: case=V N=8 P=3 byte-for-byte identical
+decomp=1d P=4 case=V N=8 steps=100 r=0.2 T=0.3125 t_total=0.261166847 t_comp=8.8959999999e-06 t_comm=0.261149074 err_inf=0.000226477533088 err_l2h=0.000113238766544
+PASS: case=V N=8 P=4 byte-for-byte identical
+decomp=serial P=1 case=V N=9 steps=100 r=0.2 T=0.246913580247 t_total=1.0416e-05 t_comp=1.0416e-05 t_comm=0 err_inf=0.000507941572942 err_l2h=0.000261867044035
+decomp=1d P=1 case=V N=9 steps=100 r=0.2 T=0.246913580247 t_total=1.3934e-05 t_comp=6.276e-06 t_comm=3.137e-06 err_inf=0.000507941572942 err_l2h=0.000261867044035
+PASS: case=V N=9 P=1 byte-for-byte identical
+decomp=1d P=2 case=V N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.006759592 t_comp=4.60199999958e-06 t_comm=0.006750726 err_inf=0.000507941572942 err_l2h=0.000261867044035
+PASS: case=V N=9 P=2 byte-for-byte identical
+decomp=1d P=3 case=V N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.012279193 t_comp=5.165e-06 t_comm=0.012270441 err_inf=0.000507941572942 err_l2h=0.000261867044035
+PASS: case=V N=9 P=3 byte-for-byte identical
+decomp=1d P=4 case=V N=9 steps=100 r=0.2 T=0.246913580247 t_total=0.041571484 t_comp=7.33799999998e-06 t_comm=0.041557752 err_inf=0.000507941572942 err_l2h=0.000261867044035
+PASS: case=V N=9 P=4 byte-for-byte identical
+decomp=serial P=1 case=V N=17 steps=100 r=0.2 T=0.0692041522491 t_total=1.2961e-05 t_comp=1.2961e-05 t_comm=0 err_inf=0.00138214919678 err_l2h=0.000697008545903
+decomp=1d P=1 case=V N=17 steps=100 r=0.2 T=0.0692041522491 t_total=2.4747e-05 t_comp=1.674e-05 t_comm=3.343e-06 err_inf=0.00138214919678 err_l2h=0.000697008545903
+PASS: case=V N=17 P=1 byte-for-byte identical
+decomp=1d P=2 case=V N=17 steps=100 r=0.2 T=0.0692041522491 t_total=0.000225485 t_comp=1.7027e-05 t_comm=0.000201209 err_inf=0.00138214919678 err_l2h=0.000697008545903
+PASS: case=V N=17 P=2 byte-for-byte identical
+decomp=1d P=3 case=V N=17 steps=100 r=0.2 T=0.0692041522491 t_total=9.3427e-05 t_comp=9.268e-06 t_comm=8.0332e-05 err_inf=0.00138214919678 err_l2h=0.000697008545903
+PASS: case=V N=17 P=3 byte-for-byte identical
+decomp=1d P=4 case=V N=17 steps=100 r=0.2 T=0.0692041522491 t_total=0.090412143 t_comp=1.0983e-05 t_comm=0.090392844 err_inf=0.00138214919678 err_l2h=0.000697008545903
+PASS: case=V N=17 P=4 byte-for-byte identical
+decomp=serial P=1 case=V N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000294207 t_comp=0.000294207 t_comm=0 err_inf=2.31905631972e-05 err_l2h=1.16020558834e-05
+decomp=1d P=1 case=V N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000245625 t_comp=0.000237055 t_comm=3.474e-06 err_inf=2.31905631972e-05 err_l2h=1.16020558834e-05
+PASS: case=V N=65 P=1 byte-for-byte identical
+decomp=1d P=2 case=V N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000202096 t_comp=0.000109937 t_comm=8.7463e-05 err_inf=2.31905631972e-05 err_l2h=1.16020558834e-05
+PASS: case=V N=65 P=2 byte-for-byte identical
+decomp=1d P=3 case=V N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.000344752 t_comp=0.000116828 t_comm=0.000225914 err_inf=2.31905631972e-05 err_l2h=1.16020558834e-05
+PASS: case=V N=65 P=3 byte-for-byte identical
+decomp=1d P=4 case=V N=65 steps=100 r=0.2 T=0.00473372781065 t_total=0.065314079 t_comp=8.6908e-05 t_comm=0.065219579 err_inf=2.31905631972e-05 err_l2h=1.16020558834e-05
+PASS: case=V N=65 P=4 byte-for-byte identical
+ALL 48 CORRECTNESS TESTS PASSED

@@ -1,0 +1,28 @@
+--- src/heat_serial.cpp.orig	2026-11-20 13:52:36.421138682 +0000
++++ src/heat_serial.cpp	2026-11-20 13:52:36.438138892 +0000
+@@ -10,6 +10,8 @@
+ #include <string>
+ #include <vector>
+ 
++static bool allow_unstable = false;  // Task 6.7 only: allows r > 0.25
++
+ int main(int argc, char** argv) {
+     try {
+         int N = 64, steps = -1;
+@@ -18,6 +20,7 @@
+ 
+         for (int k = 1; k < argc; ++k) {
+             std::string arg = argv[k];
++            if (arg == "--allow-unstable") { allow_unstable = true; continue; }
+             if (k + 1 >= argc)
+                 throw std::runtime_error("Missing value for " + arg);
+             std::string val = argv[++k];
+@@ -32,7 +35,7 @@
+             else throw std::runtime_error("Unknown option: " + arg);
+         }
+ 
+-        if (N < 2 || !std::isfinite(r) || r <= 0 || r > 0.25)
++        if (N < 2 || !std::isfinite(r) || r <= 0 || (r > 0.25 && !allow_unstable))
+             throw std::runtime_error(
+                 "Invalid N or r: explicit 2D scheme requires 0 < r <= 0.25");
+         if (test != "1" && test != "2" && test != "V")

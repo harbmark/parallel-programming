@@ -1,0 +1,5 @@
+pair,latency_us,bandwidth_MBps,fitted_ts_ms,model_status,tailscale_path
+Local,0.251000,7907.686808,-0.045749,provisional_unvalidated,local
+Matheos-Mark,73448.251500,0.840826,2080.819379,provisional_unvalidated,direct_observed
+Matheos-Maroun,24935.540500,0.820024,-166.436231,provisional_unvalidated,unverified
+Mark-Maroun,16758.117500,2.111699,224.040240,provisional_unvalidated,unverified
