@@ -1,0 +1,18 @@
+set,placement,decomp,N,P,repeat,t_total_s,t_comp_s,t_comm_s,path_matheos,path_maroun
+# session date=2026-11-28T15:18:21Z set=strong steps=500 r=0.2 network=Wi-Fi; 2 laptops on mobile data plist=2 4 maps=node reps=3 mca=tcp,self
+strong,node,strips,512,2,1,48.585188168,0.178720847,48.470831889,direct,direct
+strong,node,strips,512,2,2,51.571364612,0.15661334,51.455126646,direct,direct
+strong,node,strips,512,2,3,45.66381619,0.144899591,45.558740793,direct,direct
+strong,node,strips,2048,2,1,63.798136285,3.140411779,62.206024942,direct,direct
+strong,node,strips,2048,2,2,69.059620283,3.271341999,67.483191664,direct,direct
+strong,node,strips,2048,2,3,62.354964844,3.557851677,60.686079259,direct,direct
+strong,node,strips,8192,2,1,221.954188716,44.734250287,203.734990888,direct,direct
+strong,node,strips,8192,2,2,230.674171506,44.760485341,212.405241397,direct,down
+strong,node,strips,8192,2,3,234.604866237,45.638244095,216.209986616,direct,direct
+# session date=2026-11-28T16:12:29Z set=strong steps=500 r=0.2 network=Wi-Fi; 2 laptops on mobile data plist=2 4 maps=node reps=3 mca=tcp,self
+strong,node,strips,512,4,1,51.529649617,0.0662418650001,51.475175838,direct,direct
+strong,node,strips,512,4,2,50.120043645,0.110226868,50.042691311,direct,direct
+strong,node,strips,512,4,3,56.077108051,0.0632266529999,56.013528236,direct,direct
+strong,node,strips,2048,4,1,94.90184011,1.197080072,93.898684785,direct,direct
+# session date=2026-11-28T16:25:55Z set=strong steps=500 r=0.2 network=Wi-Fi; 2 laptops on mobile data plist=2 4 maps=node reps=3 mca=tcp,self
+# session date=2026-11-28T16:32:50Z set=strong steps=500 r=0.2 network=Wi-Fi; 2 laptops on mobile data plist=2 4 maps=node reps=3 mca=tcp,self
