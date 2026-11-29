@@ -156,6 +156,134 @@ The blocks solver also prints the process grid (`Px=` and `Py=`) after `P=`.
 `t_total`, `t_comp` and `t_comm` are the maximum over ranks.
 `err_inf` and `err_l2h` appear for Case V only.
 
+## Part 0: Network benchmarks
+
+### Cluster
+
+| Hostfile name | Host CPU | vCPUs | RAM | OS | Open MPI |
+|---|---|---|---|---|---|
+| `matheos` | Intel Core i7-13620H | 4 | 4 GB | Ubuntu 24.04.5 LTS | 4.1.6 |
+| `heat-mark` | Intel Core Ultra 9 285H | 4 | 4 GB | Ubuntu 24.04.5 LTS | 4.1.6 |
+| `heat-maroun` | Intel Core i7-1255U | 4 | 4 GB | Ubuntu 24.04.5 LTS | 4.1.6 |
+
+The VMs run in VirtualBox on the three team laptops and are connected through
+one Tailscale tailnet (`tailscale0`). All three laptops were on Wi-Fi and plugged in during the
+measurements (recorded in the `# network=` and `# power=` header lines of every CSV). The full table is in
+`docs/cluster_specs.csv`; the example hostfile is `docs/hosts`.
+
+### First MPI run (checkpoint C1)
+
+`part0/results/cluster_hello.log` shows `mpirun` running `hostname` (3 processes) and
+`hello` (6 processes, 2 on each VM) across the three VMs with `docs/hosts`, over
+`tailscale0` with `--mca btl tcp,self`, as in the project description. The program is the
+C program `hello.c` (archived in `old/part0/first_hello_check/`), built on each VM with
+`cd ~/heat && mpicc hello.c -o hello`; the binary has the same SHA-256 on all three VMs
+(`d72a9d254ef983befb10cb213d6fbd57c45032cb85268e506a1b4a28889624b4`).
+`part0/benchmarks/hello.cpp` is a C++ version of the same program (prints
+`Hello from rank i of N on <host>`); it was tested on one VM only. Build:
+
+    mpic++ -std=c++17 -O3 -Wall -Wextra -DOMPI_SKIP_MPICXX part0/benchmarks/hello.cpp -o part0/benchmarks/hello
+
+### Ping-pong benchmark
+
+- Program: `part0/benchmarks/pingpong.cpp` (SHA-256 `0dbd0a55609c9b4d3c7505f9f312854aaf8312c309ecfa2503bc9b18b045bbd1`).
+- Message sizes: 51 sizes from 8 B to 16 MiB (powers of two, 4 KiB steps from 4 to 128 KiB, and the halo sizes 4104, 16392 and 65544 B = 8(N+1) for N = 512, 2048, 8192), 5 repeats per size, 255 records per CSV.
+- One-way time is the round trip divided by two.
+- Build (from the project root, GCC 13.3.0, Open MPI 4.1.6):
+
+      mpic++ -std=c++17 -O3 -Wall -Wextra part0/benchmarks/pingpong.cpp -o part0/benchmarks/pingpong
+
+- Binary SHA-256 `afbb44f1d4f107388e77f33f2118cca9d197431a2fb6ed790434d02223febd5e`, identical on all three VMs.
+- Run: `part0/run_pingpong.sh <configuration>` with one of `local_matheos`, `local_mark`, `local_maroun`, `matheos_mark`, `matheos_maroun`, `mark_maroun`. The script refuses to overwrite an existing CSV, asks for the network conditions (Wi-Fi or wired, plugged in, others idle) and logs `tailscale status` and `tailscale ping` before and after the run, with additional status snapshots every 30 s during cross-VM runs. The exact `mpirun` command of each run is in the header of its CSV.
+- Each measurement was made while the other pairs were idle; no two measurements overlapped.
+
+### Results
+
+One-way time model `t(m) = ts + m * tw` (`m` in bytes), fitted per configuration
+(`part0/results/network_summary.csv`):
+
+| Configuration | ts | Bandwidth 1/tw | Path |
+|---|---|---|---|
+| same VM, matheos (TCP) | 13.5 us | 3175 MB/s | local |
+| same VM, mark (TCP) | 3.3 us | 6146 MB/s | local |
+| same VM, mark (shared memory) | 0.25 us | 9497 MB/s | local |
+| same VM, maroun (TCP) | 55.5 us | 667 MB/s | local |
+| matheos - mark | 51.8 ms | 0.83 MB/s | Direct with DERP fallback |
+| matheos - maroun | 34.1 ms | 0.56 MB/s | Direct observed |
+| mark - maroun | 49.9 ms | 0.43 MB/s | Direct with DERP fallback |
+
+Evidence for the path: `part0/results/network_conditions_*.log` (one log per
+person). `tailscale status` snapshots during the runs show a direct path in 85
+of 86 snapshots for matheos - mark, 83 of 83 for matheos - maroun and 94 of 95
+for mark - maroun; the single non-direct snapshot of matheos - mark and the one
+of mark - maroun (22:05:09 UTC) show a relay. Both `tailscale ping` checks
+(before and after each run) were direct for all three pairs.
+
+### How the model is fitted
+
+`ts` is the median of the per-size median latencies for messages up to 1 KiB.
+`tw` is a least-squares fit through the origin of (median - ts) against size,
+on sizes of 1 MiB and above. Bandwidth is `1/tw` (1 byte per microsecond =
+1 MB/s). The analysis is `python3 part0/analyze_pingpong.py` (numpy and
+matplotlib only; `--extra local_mark_shm` adds the shared-memory run as a further
+configuration). It writes `stats_*.csv`, `network_summary.csv`,
+`halo_model_accuracy.csv`, `fit_*.png` and `all_communication_plots.png` into
+`part0/results/`. It is a numpy-only rewrite of the pandas analysis first
+written by Matheos; its `stats_*.csv`, `network_summary.csv` and
+`halo_model_accuracy.csv` were checked against his outputs (identical to a
+relative difference below 1e-9). `all_communication_plots.png` is a new figure.
+
+### Limits of the model
+
+- **The straight line does not fit the middle sizes.** At the three halo sizes its error against the measured median is between 2.6% and 66.8% (`halo_model_accuracy.csv`). For the performance model in Part 4, use the measured medians at the solver's halo sizes (`stats_*.csv`) next to the fitted line.
+- **There is a step at 64 KiB on all six TCP configurations.** On the three VM pairs the one-way time jumps by about 82-84 ms between 61440 B and 65536 B (matheos - mark 139 to 222 ms, mark - maroun 127 to 210 ms, matheos - maroun 121 to 205 ms). It also appears on the three same-VM runs, where no internet is involved (matheos 29.6 to 77.0 us, mark 14.5 to 22.4 us, maroun 142 to 360 us). Open MPI's TCP transport has `btl_tcp_eager_limit` = 65536 B including the header (`ompi_info --param btl tcp --level 9`), which is consistent with larger messages needing a handshake; the step belongs to the transport, not to one network. We did not rerun with a different limit. The halo of N = 8192 (65544 B) is above this threshold; those of N = 512 and N = 2048 are below it.
+- **One noisy point.** For matheos - mark the median at 65544 B (394 ms, repeats 262-544 ms) is far above the neighbouring 65536 B (222 ms). Eight bytes cannot change the protocol, so we attribute this to the network at that moment. The other two pairs show no such outlier at 65544 B.
+- **Same-VM numbers are TCP, not shared memory.** The `local_*` runs used `--mca btl tcp,self`, so two ranks on one VM communicated through a TCP socket, as in the project description's example. A solver run on one VM with the default transport uses shared memory. `run_pingpong_shm.sh` repeats the measurement on mark with `--mca btl self,vader` (`pingpong_local_mark_shm.csv`): ts = 0.25 us and a fitted bandwidth of 9497 MB/s, against 3.3 us and 6146 MB/s over TCP. The raw medians are about 24 GB/s at 1 MiB and 8.7 GB/s at 16 MiB, so the straight line fits this transport poorly (errors of -62%, -19% and +26% at the halo sizes). The cross-VM scripts of Parts 2 and 3 use `--mca btl tcp,self`.
+- `local_maroun` (ts 55 us, 667 MB/s) is much slower than the other two same-VM runs.
+- **Power cut during `mark_maroun`.** The run completed (all 255 records). The exact time of the cut and the battery state were not recorded; see the NOTE at the end of `network_conditions_mark.log`.
+
+### Analysis note
+
+The NumPy-based analysis includes the six original TCP
+configurations and the additional Mark shared-memory configuration.
+
+Regenerate all seven configurations with:
+
+    python3 part0/analyze_pingpong.py --extra local_mark_shm
+
+The Matheos-Mark and Mark-Maroun connections exhibited temporary
+DERP fallback. Matheos-Maroun was observed using direct routing.
+
+The shared-memory MPI benchmark is not a CPU-to-RAM memory
+bandwidth benchmark.
+
+See part0/METHODOLOGY.md for the original six-configuration
+measurement methodology.
+
+### Memory bandwidth (optional, for slide 1)
+
+`part0/benchmarks/membw.cpp` measures main-memory bandwidth with STREAM-style
+copy and triad kernels (3 x 256 MiB arrays, best of 10). It prints the
+bandwidth with 1 thread and with all vCPUs, and the best possible time per
+step at N = 8192, (N+1)^2 x 16 B / bandwidth. Build and run on each VM (about
+10 seconds, needs about 800 MB of free RAM):
+
+    g++ -std=c++17 -O3 -fopenmp part0/benchmarks/membw.cpp -o part0/benchmarks/membw
+    ./part0/benchmarks/membw
+
+Results (2 vCPUs per VM, best run; logs `part0/results/membw_*.log`, copied
+from the terminal because the VMs could not reach GitHub that day):
+
+| VM | Copy, 1 core | Copy, 2 cores | Memory limit per step, N = 8192 | Solver measured (Part 4) |
+|---|---|---|---|---|
+| `heat-mark` | 23.6 GB/s | 33.8 GB/s | 45.5 ms | 58.5 ms (78 % of the limit) |
+| `matheos` | 19.6 GB/s | 25.3 GB/s | 54.7 ms | 58.4 ms (94 %) |
+| `heat-maroun` | 13.5 GB/s | 18.9 GB/s | 79.5 ms | 112.2 ms (71 %) |
+
+The serial solver is memory-bound. Matheos's laptop gave 9-12 GB/s in two
+earlier sessions while throttled; the session with the laptop plugged in and
+on Best performance is the one used.
+
 ## Part 1: Serial Solver
 
 Examples:
@@ -440,124 +568,7 @@ because one VM has 4 vCPUs. The `t_comm` and `t_total` values printed
 during these runs are not performance data. Performance analysis is
 Part 4.
 
-## Part 0: Network benchmarks
-
-### Memory bandwidth (optional, for slide 1)
-
-`part0/benchmarks/membw.cpp` measures main-memory bandwidth with STREAM-style
-copy and triad kernels (3 x 256 MiB arrays, best of 10). It prints the
-bandwidth with 1 thread and with all vCPUs, and the best possible time per
-step at N = 8192, (N+1)^2 x 16 B / bandwidth. Build and run on each VM (about
-10 seconds, needs about 800 MB of free RAM):
-
-    g++ -std=c++17 -O3 -fopenmp part0/benchmarks/membw.cpp -o part0/benchmarks/membw
-    ./part0/benchmarks/membw
-
-Results (2 vCPUs per VM, best run; logs `part0/results/membw_*.log`, copied
-from the terminal because the VMs could not reach GitHub that day):
-
-| VM | Copy, 1 core | Copy, 2 cores | Memory limit per step, N = 8192 | Solver measured (Part 4) |
-|---|---|---|---|---|
-| `heat-mark` | 23.6 GB/s | 33.8 GB/s | 45.5 ms | 58.5 ms (78 % of the limit) |
-| `matheos` | 19.6 GB/s | 25.3 GB/s | 54.7 ms | 58.4 ms (94 %) |
-| `heat-maroun` | 13.5 GB/s | 18.9 GB/s | 79.5 ms | 112.2 ms (71 %) |
-
-The serial solver is memory-bound. Matheos's laptop gave 9-12 GB/s in two
-earlier sessions while throttled; the session with the laptop plugged in and
-on Best performance is the one used.
-
-### Cluster
-
-| Hostfile name | Host CPU | vCPUs | RAM | OS | Open MPI |
-|---|---|---|---|---|---|
-| `matheos` | Intel Core i7-13620H | 4 | 4 GB | Ubuntu 24.04.5 LTS | 4.1.6 |
-| `heat-mark` | Intel Core Ultra 9 285H | 4 | 4 GB | Ubuntu 24.04.5 LTS | 4.1.6 |
-| `heat-maroun` | Intel Core i7-1255U | 4 | 4 GB | Ubuntu 24.04.5 LTS | 4.1.6 |
-
-The VMs run in VirtualBox on the three team laptops and are connected through
-one Tailscale tailnet (`tailscale0`). All three laptops were on Wi-Fi and plugged in during the
-measurements (recorded in the `# network=` and `# power=` header lines of every CSV). The full table is in
-`docs/cluster_specs.csv`; the example hostfile is `docs/hosts`.
-
-### First MPI run (checkpoint C1)
-
-`part0/results/cluster_hello.log` shows `mpirun` running `hostname` (3 processes) and
-`hello` (6 processes, 2 on each VM) across the three VMs with `docs/hosts`, over
-`tailscale0` with `--mca btl tcp,self`, as in the project description. The program is the
-C program `hello.c` (archived in `old/part0/first_hello_check/`), built on each VM with
-`cd ~/heat && mpicc hello.c -o hello`; the binary has the same SHA-256 on all three VMs
-(`d72a9d254ef983befb10cb213d6fbd57c45032cb85268e506a1b4a28889624b4`).
-`part0/benchmarks/hello.cpp` is a C++ version of the same program (prints
-`Hello from rank i of N on <host>`); it was tested on one VM only. Build:
-
-    mpic++ -std=c++17 -O3 -Wall -Wextra -DOMPI_SKIP_MPICXX part0/benchmarks/hello.cpp -o part0/benchmarks/hello
-
-### Ping-pong benchmark
-
-- Program: `part0/benchmarks/pingpong.cpp` (SHA-256 `0dbd0a55609c9b4d3c7505f9f312854aaf8312c309ecfa2503bc9b18b045bbd1`).
-- Message sizes: 51 sizes from 8 B to 16 MiB (powers of two, 4 KiB steps from 4 to 128 KiB, and the halo sizes 4104, 16392 and 65544 B = 8(N+1) for N = 512, 2048, 8192), 5 repeats per size, 255 records per CSV.
-- One-way time is the round trip divided by two.
-- Build (from the project root, GCC 13.3.0, Open MPI 4.1.6):
-
-      mpic++ -std=c++17 -O3 -Wall -Wextra part0/benchmarks/pingpong.cpp -o part0/benchmarks/pingpong
-
-- Binary SHA-256 `afbb44f1d4f107388e77f33f2118cca9d197431a2fb6ed790434d02223febd5e`, identical on all three VMs.
-- Run: `part0/run_pingpong.sh <configuration>` with one of `local_matheos`, `local_mark`, `local_maroun`, `matheos_mark`, `matheos_maroun`, `mark_maroun`. The script refuses to overwrite an existing CSV, asks for the network conditions (Wi-Fi or wired, plugged in, others idle) and logs `tailscale status` and `tailscale ping` before and after the run, with additional status snapshots every 30 s during cross-VM runs. The exact `mpirun` command of each run is in the header of its CSV.
-- Each measurement was made while the other pairs were idle; no two measurements overlapped.
-
-### Results
-
-One-way time model `t(m) = ts + m * tw` (`m` in bytes), fitted per configuration
-(`part0/results/network_summary.csv`):
-
-| Configuration | ts | Bandwidth 1/tw | Path |
-|---|---|---|---|
-| same VM, matheos (TCP) | 13.5 us | 3175 MB/s | local |
-| same VM, mark (TCP) | 3.3 us | 6146 MB/s | local |
-| same VM, mark (shared memory) | 0.25 us | 9497 MB/s | local |
-| same VM, maroun (TCP) | 55.5 us | 667 MB/s | local |
-| matheos - mark | 51.8 ms | 0.83 MB/s | Direct with DERP fallback |
-| matheos - maroun | 34.1 ms | 0.56 MB/s | Direct observed |
-| mark - maroun | 49.9 ms | 0.43 MB/s | Direct with DERP fallback |
-
-Evidence for the path: `part0/results/network_conditions_*.log` (one log per
-person). `tailscale status` snapshots during the runs show a direct path in 85
-of 86 snapshots for matheos - mark, 83 of 83 for matheos - maroun and 94 of 95
-for mark - maroun; the single non-direct snapshot of matheos - mark and the one
-of mark - maroun (22:05:09 UTC) show a relay. Both `tailscale ping` checks
-(before and after each run) were direct for all three pairs.
-
-### How the model is fitted
-
-`ts` is the median of the per-size median latencies for messages up to 1 KiB.
-`tw` is a least-squares fit through the origin of (median - ts) against size,
-on sizes of 1 MiB and above. Bandwidth is `1/tw` (1 byte per microsecond =
-1 MB/s). The analysis is `python3 part0/analyze_pingpong.py` (numpy and
-matplotlib only; `--extra local_mark_shm` adds the shared-memory run as a further
-configuration). It writes `stats_*.csv`, `network_summary.csv`,
-`halo_model_accuracy.csv`, `fit_*.png` and `all_communication_plots.png` into
-`part0/results/`. It is a numpy-only rewrite of the pandas analysis first
-written by Matheos; its `stats_*.csv`, `network_summary.csv` and
-`halo_model_accuracy.csv` were checked against his outputs (identical to a
-relative difference below 1e-9). `all_communication_plots.png` is a new figure.
-
-### Limits of the model
-
-- **The straight line does not fit the middle sizes.** At the three halo sizes its error against the measured median is between 2.6% and 66.8% (`halo_model_accuracy.csv`). For the performance model in Part 4, use the measured medians at the solver's halo sizes (`stats_*.csv`) next to the fitted line.
-- **There is a step at 64 KiB on all six TCP configurations.** On the three VM pairs the one-way time jumps by about 82-84 ms between 61440 B and 65536 B (matheos - mark 139 to 222 ms, mark - maroun 127 to 210 ms, matheos - maroun 121 to 205 ms). It also appears on the three same-VM runs, where no internet is involved (matheos 29.6 to 77.0 us, mark 14.5 to 22.4 us, maroun 142 to 360 us). Open MPI's TCP transport has `btl_tcp_eager_limit` = 65536 B including the header (`ompi_info --param btl tcp --level 9`), which is consistent with larger messages needing a handshake; the step belongs to the transport, not to one network. We did not rerun with a different limit. The halo of N = 8192 (65544 B) is above this threshold; those of N = 512 and N = 2048 are below it.
-- **One noisy point.** For matheos - mark the median at 65544 B (394 ms, repeats 262-544 ms) is far above the neighbouring 65536 B (222 ms). Eight bytes cannot change the protocol, so we attribute this to the network at that moment. The other two pairs show no such outlier at 65544 B.
-- **Same-VM numbers are TCP, not shared memory.** The `local_*` runs used `--mca btl tcp,self`, so two ranks on one VM communicated through a TCP socket, as in the project description's example. A solver run on one VM with the default transport uses shared memory. `run_pingpong_shm.sh` repeats the measurement on mark with `--mca btl self,vader` (`pingpong_local_mark_shm.csv`): ts = 0.25 us and a fitted bandwidth of 9497 MB/s, against 3.3 us and 6146 MB/s over TCP. The raw medians are about 24 GB/s at 1 MiB and 8.7 GB/s at 16 MiB, so the straight line fits this transport poorly (errors of -62%, -19% and +26% at the halo sizes). The cross-VM scripts of Parts 2 and 3 use `--mca btl tcp,self`.
-- `local_maroun` (ts 55 us, 667 MB/s) is much slower than the other two same-VM runs.
-- **Power cut during `mark_maroun`.** The run completed (all 255 records). The exact time of the cut and the battery state were not recorded; see the NOTE at the end of `network_conditions_mark.log`.
-
-## Current status
-
-- Parts 0-4 completed; Part 5 (GPU, optional) not attempted (see below).
-- Correctness: strips 82/82 (one VM) and 27/27 (three VMs); blocks 94/94 and 18/18.
-- Report: `report/report.pdf`; slides: `report/slides.pdf` / `.pptx`; summary: `report/Project_Summary.docx`; background-notes solutions: `solutions/solutions.pdf`.
-- LLM logs: `llm_log/`.
-
-## Part 4 — Performance evaluation
+## Part 4: Performance evaluation
 
 ### Experimental coverage
 
@@ -636,24 +647,6 @@ grid sizes and network conditions.
 The MPI solver implementations were not modified during this
 integration.
 
-### Part 0 integration note
-
-The NumPy-based analysis includes the six original TCP
-configurations and the additional Mark shared-memory configuration.
-
-Regenerate all seven configurations with:
-
-    python3 part0/analyze_pingpong.py --extra local_mark_shm
-
-The Matheos-Mark and Mark-Maroun connections exhibited temporary
-DERP fallback. Matheos-Maroun was observed using direct routing.
-
-The shared-memory MPI benchmark is not a CPU-to-RAM memory
-bandwidth benchmark.
-
-See part0/METHODOLOGY.md for the original six-configuration
-measurement methodology.
-
 ## Part 5 (GPU)
 
 Part 5 was not attempted. The nodes are VirtualBox VMs, which cannot use the host GPU, so it would have needed native Ubuntu or WSL2 nodes on the two NVIDIA laptops (Mark, Matheos), with Maroun's laptop as a CPU-only node. There was no time left after the Part 4 stalls.
@@ -661,12 +654,6 @@ Part 5 was not attempted. The nodes are VirtualBox VMs, which cannot use the hos
 ## Background-notes solutions
 
 `solutions/solutions.pdf` contains the solutions to the background notes. `solutions/numerics.py` produces the numbers used in it (run `python3 solutions/numerics.py`).
-
-## Team contributions
-
-- Mark Harb: Parts 2 and 3 (strips and blocks MPI solvers and their correctness tests) and the first part of Part 4 (serial baselines, single-VM strong scaling, cross-VM runner script, first cross-VM runs).
-- Matheos: Parts 0 and 1 (cluster and network measurement, serial solver, convergence study) and the rest of Part 4 (cross-VM runs, analysis, performance model, plots, FINDINGS.md).
-- Maroun: presentation slides, PDF deliverables and the 2-page summary; his VM was the third cluster node.
 
 ## Live demo (one command)
 
@@ -703,3 +690,16 @@ The exact `mpirun` commands and their output appear on the page and in the
 terminal. A typical 5-minute demo: check the cluster (10 s), run N = 64,
 P = 3, blocks (about 45 s), explain, then one or two requested changes.
 `./demo.sh --local` rehearses on one machine without the cluster.
+
+## Current status
+
+- Parts 0-4 completed; Part 5 (GPU, optional) not attempted (see below).
+- Correctness: strips 82/82 (one VM) and 27/27 (three VMs); blocks 94/94 and 18/18.
+- Report: `report/report.pdf`; slides: `report/slides.pdf` / `.pptx`; summary: `report/Project_Summary.docx`; background-notes solutions: `solutions/solutions.pdf`.
+- LLM logs: `llm_log/`.
+
+## Team contributions
+
+- Mark Harb: Parts 2 and 3 (strips and blocks MPI solvers and their correctness tests) and the first part of Part 4 (serial baselines, single-VM strong scaling, cross-VM runner script, first cross-VM runs).
+- Matheos: Parts 0 and 1 (cluster and network measurement, serial solver, convergence study) and the rest of Part 4 (cross-VM runs, analysis, performance model, plots, FINDINGS.md).
+- Maroun: presentation slides, PDF deliverables and the 2-page summary; his VM was the third cluster node.
