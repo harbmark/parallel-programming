@@ -367,117 +367,144 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heat MPI demo</title>
 <style>
-:root{--bg:#f5f3ee;--card:#fff;--ink:#0f1b2d;--mute:#5a6782;--line:#e2ded3;--accent:#f28c38;--blue:#2f64c8;--ok:#1f7a3d;--bad:#b3261e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
-header{padding:18px 28px;background:var(--ink);color:#f5f3ee;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
-header h1{margin:0;font-size:22px}header span{color:#b8c4d6}
-main{display:grid;grid-template-columns:330px 1fr;gap:20px;padding:20px 28px;max-width:1500px}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:16px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
-h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
-input,select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-.row{display:flex;gap:8px}.row>*{flex:1}
-button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:10px}
-button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:wait}
-.presets button{width:auto;margin:6px 6px 0 0;padding:6px 10px;font-size:13px}
-.est{font-size:13px;color:var(--mute);margin-top:8px}.err{color:var(--bad);font-size:13px;margin-top:8px}
-pre{background:#0f1b2d;color:#dfe6f1;border-radius:10px;padding:12px;font-size:12.5px;max-height:220px;overflow:auto;white-space:pre-wrap;margin:0}
-table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-.maps{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.maps{grid-template-columns:1fr}}
-.map canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line)}
-.map h3{margin:0 0 6px;font-size:16px}.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12.5px;font-weight:600}
-.good{background:#e5f4e4;color:var(--ok)}.bad{background:#fbebeb;color:var(--bad)}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{background:var(--bg);border-radius:10px;padding:8px 12px;min-width:110px}
-.stat b{display:block;font-size:20px}.stat small{color:var(--mute)}
-.bar{height:10px;border-radius:6px;background:#dce6f5;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
-.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin-top:6px}.legend canvas{flex:1;height:10px;border-radius:4px}
-ol{padding-left:20px;margin:0}ol li{margin:4px 0}.mute{color:var(--mute);font-size:13px}
-#hover{font-size:12.5px;color:var(--mute);min-height:18px}
-</style></head><body>
-<header><h1>Parallel 2D heat diffusion · live demo</h1><span id="sub">MPI over Tailscale</span></header>
-<main>
-<div>
- <div class="card"><h2>1 · Cluster</h2>
-  <div id="cluster" class="mute">Not checked yet.</div>
-  <button class="alt" id="checkBtn" onclick="check()">Check cluster (≈10 s)</button></div>
- <div class="card"><h2>2 · Run Cases 1 and 2</h2>
-  <div class="row"><div><label>N (intervals)</label><input id="N" type="number" value="64" min="2" max="8192"></div>
-   <div><label>P (processes)</label><input id="P" type="number" value="3" min="1"></div></div>
-  <label>Decomposition</label><select id="decomp"><option value="blocks">blocks (2-D, MPI_Cart_create)</option><option value="strips">strips (1-D rows)</option></select>
-  <div class="row"><div><label>Stop at</label><select id="mode"><option value="T">final time T</option><option value="steps">number of steps</option></select></div>
-   <div><label>Value</label><input id="value" value="0.01"></div></div>
-  <label style="display:flex;gap:6px;align-items:center"><input id="force" type="checkbox" style="width:auto"> run anyway if long</label>
-  <div class="est" id="est"></div><div class="err" id="err"></div>
-  <button id="runBtn" onclick="run()">Run on the cluster</button>
-  <div class="presets"><span class="mute">On request:</span><br>
-   <button class="alt" onclick="preset(64,3,'blocks','T','0.01')">N 64 · P 3 · blocks</button>
-   <button class="alt" onclick="preset(64,3,'strips','T','0.01')">strips</button>
-   <button class="alt" onclick="preset(64,6,'blocks','T','0.01')">P 6 (3×2)</button>
-   <button class="alt" onclick="preset(1024,3,'blocks','steps','100')">N 1024 · 100 steps</button></div></div>
- <div class="card"><h2>5-minute plan</h2><ol>
-  <li>Check cluster: 3 VMs, direct paths <span class="mute">(10 s)</span></li>
-  <li>Run N 64, P 3, blocks: both heat maps, bit-identical, t_comm ≈ t_total <span class="mute">(≈45 s)</span></li>
-  <li>Explain: halo exchange, ghost layers, why the network dominates <span class="mute">(2 min)</span></li>
-  <li>Change N or P on request with the buttons <span class="mute">(≈1 min)</span></li>
-  <li>Questions</li></ol></div>
- <div class="card"><h2>Measured (Part 0)</h2><div id="context" class="mute">…</div></div>
-</div>
-<div>
+:root{--bg:#0b1524;--panel:#13223a;--panel2:#1a2d4a;--ink:#f5f3ee;--mute:#8fa3bf;--line:#253a5c;--accent:#f28c38;--blue:#6fa4ff;--ok:#4cc38a;--bad:#ff6b5e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1600px;margin:0 auto;padding:18px 24px 24px}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+header h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.3px}header h1 span{color:var(--accent)}
+.cluster{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.chip b{font-weight:600}.chip.ok{border-color:#2f6b52}.chip.ok i{color:var(--ok);font-style:normal}.chip.bad{border-color:#7a3530}.chip.bad i{color:var(--bad);font-style:normal}
+.chip.mute{color:var(--mute)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;cursor:pointer}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:7px 14px;font-size:13.5px}
+.btn:hover{border-color:var(--blue)}button:disabled{opacity:.45;cursor:wait}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.f label{display:block;font-size:12px;color:var(--mute);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px}
+.f input{width:96px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:16px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{background:transparent;color:var(--mute);padding:6px 14px;border-radius:7px;font-size:14px}
+.seg button.on{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--blue)}
+.run{background:var(--accent);color:#1b1206;padding:10px 26px;font-size:16px;border-radius:11px}
+.side{display:flex;flex-direction:column;gap:6px;margin-left:auto;align-items:flex-end}
+.est{font-size:13px;color:var(--mute)}.est b{color:var(--ink)}.err{color:var(--bad);font-size:13px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.presets .btn{padding:5px 11px;font-size:13px}
+.force{display:inline-flex;gap:6px;align-items:center;margin-left:10px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.map{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;align-items:center}
+.map .top{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.map h3{margin:0;font-size:17px}.map h3 small{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.badge{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.good{background:rgba(76,195,138,.15);color:var(--ok)}.badb{background:rgba(255,107,94,.15);color:var(--bad)}.wait{background:rgba(143,163,191,.15);color:var(--mute)}
+.canvasbox{position:relative;width:min(100%,44vh);aspect-ratio:1}
+.canvasbox canvas{width:100%;height:100%;image-rendering:pixelated;border-radius:10px;display:block}
+.placeholder{position:absolute;inset:0;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);text-align:center;padding:20px;font-size:14px}
+.legend{width:min(100%,44vh);display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);margin-top:6px}.legend canvas{flex:1 1 0;width:0;min-width:0;height:8px;border-radius:4px}
+.stats{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--bg);border-radius:10px;padding:8px 10px}.stat small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.8px}
+.stat b{font-size:19px;font-variant-numeric:tabular-nums}
+.share{width:100%;margin-top:10px}.share .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:4px}.share .lbl b{color:var(--accent)}
+.bar{height:10px;border-radius:6px;background:var(--blue);overflow:hidden;display:flex;justify-content:flex-end}.bar i{display:block;height:100%;background:var(--accent)}
+.note{width:100%;font-size:12.5px;color:var(--mute);margin-top:8px}
+.bottom{display:grid;grid-template-columns:1.25fr 1.25fr .9fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:0}
+.card h2{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+pre{margin:0;background:var(--bg);border-radius:10px;padding:10px 12px;font:12px/1.45 ui-monospace,Consolas,monospace;color:#c9d6ea;height:170px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{max-height:170px;overflow:auto}
+.mute{color:var(--mute);font-size:13px}
+#hover{height:18px;font-size:12.5px;color:var(--mute);text-align:center;margin-top:-8px;margin-bottom:8px}
+@media(max-width:1100px){.maps,.bottom{grid-template-columns:1fr}.side{margin-left:0;align-items:flex-start}}
+</style></head><body><div class="wrap">
+<header><h1>Parallel 2D heat diffusion <span>· live on the cluster</span></h1>
+ <div class="cluster" id="cluster"><span class="chip mute" id="hostinfo">…</span></div>
+ <button class="btn" id="checkBtn" onclick="check()">Check cluster</button></header>
+
+<section class="controls">
+ <div class="f"><label>N</label><input id="N" type="number" value="64" min="2" max="8192"></div>
+ <div class="f"><label>P</label><input id="P" type="number" value="3" min="1"></div>
+ <div class="f"><label>Decomposition</label><div class="seg" id="decompSeg"><button data-v="blocks" class="on">Blocks</button><button data-v="strips">Strips</button></div></div>
+ <div class="f"><label>Stop at</label><div class="seg" id="modeSeg"><button data-v="T" class="on">Time T</button><button data-v="steps">Steps</button></div></div>
+ <div class="f"><label id="valueLbl">T</label><input id="value" value="0.01"></div>
+ <div class="side"><div class="est" id="est"></div><div class="err" id="err"></div>
+  <button class="run" id="runBtn" onclick="run()">Run Cases 1 and 2</button></div>
+ <div class="presets" style="width:100%">Quick:
+  <button class="btn" onclick="preset(64,3,'blocks','T','0.01')">N 64 · P 3 · blocks</button>
+  <button class="btn" onclick="preset(64,3,'strips','T','0.01')">N 64 · P 3 · strips</button>
+  <button class="btn" onclick="preset(64,6,'blocks','T','0.01')">P 6 · 3×2 blocks</button>
+  <button class="btn" onclick="preset(1024,3,'blocks','steps','100')">N 1024 · 100 steps</button>
+  <label class="force"><input id="force" type="checkbox"> run anyway if long</label></div>
+</section>
+
+<section class="maps">
+ <div class="map" id="m1"><div class="top"><h3>Case 1<small>four hot edges</small></h3><span class="badge wait" id="b1">not run</span></div>
+  <div class="canvasbox"><canvas id="cv1"></canvas><div class="placeholder" id="ph1">Run to see the temperature field</div></div>
+  <div class="legend">0<canvas id="lg1"></canvas>1</div><div id="s1" style="width:100%"></div></div>
+ <div class="map" id="m2"><div class="top"><h3>Case 2<small>hot top and bottom, cold sides</small></h3><span class="badge wait" id="b2">not run</span></div>
+  <div class="canvasbox"><canvas id="cv2"></canvas><div class="placeholder" id="ph2">Run to see the temperature field</div></div>
+  <div class="legend">0<canvas id="lg2"></canvas>1</div><div id="s2" style="width:100%"></div></div>
+</section>
+<div id="hover"></div>
+
+<section class="bottom">
  <div class="card"><h2>Progress</h2><pre id="log">Ready. Check the cluster, then run.</pre></div>
- <div class="card"><h2>3 · Result</h2><div id="result" class="mute">No run yet.</div></div>
- <div class="card"><h2>Runs this session</h2><div id="history" class="mute">None yet.</div></div>
+ <div class="card"><h2>Runs this session</h2><div class="scroll" id="history"><span class="mute">None yet.</span></div></div>
+ <div class="card"><h2>Measured network and memory</h2><div id="context" class="mute">…</div></div>
+</section>
 </div>
-</main>
 <script>
-const $=id=>document.getElementById(id);let S={},lastResult=0,busyBefore=false;
+const $=id=>document.getElementById(id);let S={},lastResult=0,busyBefore=false,decomp='blocks',mode='T';
 const INF=[[0,0,4],[40,11,84],[101,21,110],[159,42,99],[212,72,66],[245,125,21],[250,193,39],[252,255,164]];
 function cmap(t){t=Math.max(0,Math.min(1,t))*(INF.length-1);const i=Math.min(Math.floor(t),INF.length-2),f=t-i,a=INF[i],b=INF[i+1];return a.map((v,k)=>Math.round(v+(b[k]-v)*f));}
-function fmt(x,d=3){x=+x;return x>=100?x.toFixed(1):x>=1?x.toFixed(2):x.toPrecision(d);}
+function fmt(x){x=+x;return x>=100?x.toFixed(0):x>=10?x.toFixed(1):x>=1?x.toFixed(2):x.toPrecision(2);}
 async function j(u,o){const r=await fetch(u,o);return [r.status,await r.json()];}
+function seg(id,cb){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v);est();});}
+function setSeg(id,v){$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));}
+seg('decompSeg',v=>decomp=v);seg('modeSeg',v=>{mode=v;$('valueLbl').textContent=v=='T'?'T':'Steps';});
+for(const k of [1,2]){const lg=$('lg'+k);lg.width=200;lg.height=1;const c=lg.getContext('2d');for(let x=0;x<200;x++){const [r,g,b]=cmap(x/199);c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(x,0,1,1);}}
 async function check(){$('err').textContent='';const [c]=await j('/api/check',{method:'POST'});if(c==409)$('err').textContent='Busy: wait for the current run.';poll();}
-function preset(n,p,d,m,v){$('N').value=n;$('P').value=p;$('decomp').value=d;$('mode').value=m;$('value').value=v;est();}
-async function est(){const q=`N=${$('N').value}&P=${$('P').value}&mode=${$('mode').value}&value=${$('value').value}`;
- const [c,e]=await j('/api/estimate?'+q);if(c!=200){$('est').textContent='';return;}
- $('est').innerHTML=`${e.steps} steps per case · about <b>${e.seconds} s</b> for both cases`+(e.seconds>S.max_seconds?' · <span style="color:#b3261e">too long for the demo</span>':'');}
-['N','P','mode','value'].forEach(i=>$(i).addEventListener('input',est));
-async function run(){$('err').textContent='';const body={N:+$('N').value,P:+$('P').value,decomp:$('decomp').value,mode:$('mode').value,value:$('value').value,force:$('force').checked};
+function preset(n,p,d,m,v){$('N').value=n;$('P').value=p;decomp=d;mode=m;setSeg('decompSeg',d);setSeg('modeSeg',m);$('valueLbl').textContent=m=='T'?'T':'Steps';$('value').value=v;est();}
+async function est(){const q=`N=${$('N').value}&P=${$('P').value}&mode=${mode}&value=${$('value').value}`;const [c,e]=await j('/api/estimate?'+q);
+ if(c!=200){$('est').textContent='';return;}$('est').innerHTML=`${e.steps} steps per case · about <b>${e.seconds} s</b>`+(e.seconds>S.max_seconds?' · <span style="color:var(--bad)">too long for the demo</span>':'');}
+['N','P','value'].forEach(i=>$(i).addEventListener('input',est));
+async function run(){$('err').textContent='';const body={N:+$('N').value,P:+$('P').value,decomp,mode,value:$('value').value,force:$('force').checked};
  const [c,r]=await j('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- if(c==400)$('err').textContent=r.error;else if(c==409)$('err').textContent='Busy: wait for the current run.';poll();}
-function renderCluster(cl){if(!cl){return;}let h=`<div class="mute">Launcher ${cl.launcher} · checked ${cl.at}</div><table><tr><th>VM</th><th>Ranks (P=${Object.values(cl.placement).reduce((a,b)=>a+b,0)})</th></tr>`;
- for(const [k,v] of Object.entries(cl.placement))h+=`<tr><td>${k}</td><td class="num">${v}</td></tr>`;h+='</table>';
- if(cl.pings.length){h+='<table style="margin-top:8px"><tr><th>Link to</th><th>Path</th><th>RTT</th></tr>';
-  for(const p of cl.pings)h+=p.ok?`<tr><td>${p.host}</td><td><span class="badge ${p.path=='direct'?'good':'bad'}">${p.path}</span></td><td class="num">${p.ms.toFixed(0)} ms</td></tr>`:`<tr><td>${p.host}</td><td colspan=2><span class="badge bad">no answer</span></td></tr>`;h+='</table>';}
- if(!cl.mpirun_ok)h+='<div class="err">mpirun could not start on all hosts: see Progress.</div>';$('cluster').innerHTML=h;}
-async function drawField(name,canvas,legend){const [c,f]=await j('/api/field?name='+encodeURIComponent(name));if(c!=200)return;
- const rows=f.rows,h=rows.length,w=rows[0].length,lo=0,hi=Math.max(1,f.max);canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),img=ctx.createImageData(w,h);
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const [r,g,b]=cmap((rows[y][x]-lo)/(hi-lo)),i=4*((h-1-y)*w+x);img.data[i]=r;img.data[i+1]=g;img.data[i+2]=b;img.data[i+3]=255;}
- ctx.putImageData(img,0,0);canvas.onmousemove=e=>{const b=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*w),y=h-1-Math.floor((e.clientY-b.top)/b.height*h);
-  if(rows[y]&&rows[y][x]!==undefined)$('hover').textContent=`x = ${(x*f.sampled/f.N).toFixed(3)}, y = ${(y*f.sampled/f.N).toFixed(3)}: u = ${rows[y][x].toFixed(4)}`;};
- const lg=legend.getContext('2d');legend.width=200;legend.height=1;for(let x=0;x<200;x++){const [r,g,b]=cmap(x/199);lg.fillStyle=`rgb(${r},${g},${b})`;lg.fillRect(x,0,1,1);}}
-function renderResult(r){if(!r)return;let h=`<div class="mute">Run ${r.id}: N = ${r.N}, P = ${r.P}, ${r.decomp}, ${r.time}</div><div class="maps">`;
- for(const c of r.cases){if(!c.ok){h+=`<div class="map"><h3>Case ${c.case}</h3><div class="err">Failed: ${c.error||''}</div></div>`;continue;}const k=c.kv;
-  h+=`<div class="map"><h3>Case ${c.case}: ${c.case=='1'?'four hot edges':'hot top and bottom'} <span class="badge ${c.identical?'good':'bad'}">${c.identical?'bit-identical to serial':'differs from serial'}</span></h3>
-  <canvas id="cv${c.case}"></canvas><div class="legend">u = 0<canvas id="lg${c.case}"></canvas>${'1'}</div>
-  <div class="stats"><div class="stat"><small>steps</small><b>${k.steps}</b></div><div class="stat"><small>t_total</small><b>${fmt(k.t_total)} s</b></div>
-  <div class="stat"><small>t_comp</small><b>${fmt(k.t_comp)} s</b></div><div class="stat"><small>t_comm</small><b>${fmt(k.t_comm)} s</b></div></div>
-  <div class="mute">Final time T = ${(+k.T).toPrecision(3)}: heat has spread about ${Math.min(100,100*Math.sqrt(4*k.T)).toFixed(Math.sqrt(4*k.T)<0.01?1:0)} % of the plate width from each hot edge${Math.sqrt(4*k.T)<0.05?' (few steps for this N: only a thin layer at the edges has warmed)':''}.</div>
-  <div class="mute">Communication share ${c.comm_share}%${k.Px?` · process grid ${k.Py} × ${k.Px}`:''}</div><div class="bar"><i style="width:${Math.min(100,c.comm_share)}%"></i></div></div>`;}
- h+='</div><div id="hover"></div>';$('result').innerHTML=h;for(const c of r.cases)if(c.ok)drawField(c.field,$('cv'+c.case),$('lg'+c.case));}
-function renderHistory(hs){if(!hs.length)return;let h='<table><tr><th>Run</th><th>Case</th><th>N</th><th>P</th><th>Decomp</th><th>Steps</th><th>t_total (s)</th><th>t_comp (s)</th><th>t_comm (s)</th><th>Comm %</th><th>= serial</th></tr>';
- for(const x of hs.slice().reverse())h+=`<tr><td>${x.id}</td><td>${x.case}</td><td class="num">${x.N}</td><td class="num">${x.P}</td><td>${x.decomp}${x.grid&&x.grid!='strips'?' '+x.grid:''}</td><td class="num">${x.steps}</td><td class="num">${fmt(x.t_total)}</td><td class="num">${fmt(x.t_comp)}</td><td class="num">${fmt(x.t_comm)}</td><td class="num">${x.comm_share}</td><td>${x.identical?'✓':'✗'}</td></tr>`;
+ if(c==400)$('err').textContent=r.error;else if(c==409)$('err').textContent='Busy: wait for the current run.';
+ else for(const k of [1,2]){$('b'+k).className='badge wait';$('b'+k).textContent='running…';}poll();}
+function renderCluster(s){const cl=s.cluster;let h='';
+ if(!cl){h=`<span class="chip mute">${s.local?'rehearsal: one machine':s.hosts.join(' · ')+' · '+s.slots+' slots'}</span>`;}
+ else{for(const [k,v] of Object.entries(cl.placement))h+=`<span class="chip"><b>${k}</b> · ${v} rank${v>1?'s':''}</span>`;
+  for(const p of cl.pings)h+=p.ok?`<span class="chip ${p.path=='direct'?'ok':'bad'}">→ ${p.host} <i>${p.path}</i> ${p.ms.toFixed(0)} ms</span>`:`<span class="chip bad">→ ${p.host} <i>no answer</i></span>`;
+  if(!cl.mpirun_ok)h+='<span class="chip bad"><i>mpirun failed</i></span>';}
+ $('cluster').innerHTML=h;}
+async function drawField(name,k){const [c,f]=await j('/api/field?name='+encodeURIComponent(name));if(c!=200)return;
+ const rows=f.rows,h=rows.length,w=rows[0].length,hi=Math.max(1,f.max),canvas=$('cv'+k);canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),img=ctx.createImageData(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const [r,g,b]=cmap(rows[y][x]/hi),i=4*((h-1-y)*w+x);img.data[i]=r;img.data[i+1]=g;img.data[i+2]=b;img.data[i+3]=255;}
+ ctx.putImageData(img,0,0);$('ph'+k).style.display='none';
+ canvas.onmousemove=e=>{const b=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*w),y=h-1-Math.floor((e.clientY-b.top)/b.height*h);
+  if(rows[y]&&rows[y][x]!==undefined)$('hover').textContent=`Case ${k}: x = ${(x*f.sampled/f.N).toFixed(3)}, y = ${(y*f.sampled/f.N).toFixed(3)}, u = ${rows[y][x].toFixed(4)}`;};
+ canvas.onmouseleave=()=>$('hover').textContent='';}
+function renderResult(r){if(!r)return;for(const c of r.cases){const k=c.case,b=$('b'+k);
+  if(!c.ok){b.className='badge badb';b.textContent='failed';$('s'+k).innerHTML=`<div class="note" style="color:var(--bad)">${(c.error||'').replace(/</g,'&lt;')}</div>`;continue;}
+  const kv=c.kv,spread=Math.sqrt(4*kv.T);b.className='badge '+(c.identical?'good':'badb');b.textContent=c.identical?'✓ bit-identical to serial':'differs from serial';
+  $('s'+k).innerHTML=`<div class="stats"><div class="stat"><small>steps</small><b>${kv.steps}</b></div><div class="stat"><small>total</small><b>${fmt(kv.t_total)} s</b></div>
+   <div class="stat"><small>compute</small><b>${fmt(kv.t_comp)} s</b></div><div class="stat"><small>communicate</small><b>${fmt(kv.t_comm)} s</b></div></div>
+   <div class="share"><div class="lbl"><span>compute</span><span><b>${c.comm_share}%</b> of the time communicating</span></div><div class="bar"><i style="width:${Math.min(100,c.comm_share)}%"></i></div></div>
+   <div class="note">N = ${r.N} · P = ${r.P} · ${r.decomp}${kv.Px?` (${kv.Py} × ${kv.Px} grid)`:''} · T = ${(+kv.T).toPrecision(3)}${spread<0.05?' · few steps for this N: only a thin layer at the hot edges has warmed':''}</div>`;
+  drawField(c.field,k);}}
+function renderHistory(hs){if(!hs.length)return;let h='<table><tr><th>#</th><th>Case</th><th>N</th><th>P</th><th>Decomp</th><th>Steps</th><th>Total s</th><th>Comm %</th><th>= serial</th></tr>';
+ for(const x of hs.slice().reverse())h+=`<tr><td>${x.id}</td><td>${x.case}</td><td class="n">${x.N}</td><td class="n">${x.P}</td><td>${x.decomp}${x.grid&&x.grid!='strips'?' '+x.grid:''}</td><td class="n">${x.steps}</td><td class="n">${fmt(x.t_total)}</td><td class="n">${x.comm_share}</td><td>${x.identical?'✓':'✗'}</td></tr>`;
  $('history').innerHTML=h+'</table>';}
-async function poll(){const [,s]=await j('/api/state');S=s;
- $('sub').textContent=s.local?'rehearsal mode: one machine':`hostfile ${s.hostfile} · ${s.hosts.join(', ')} · ${s.slots} slots`;$('P').max=s.slots;
+async function poll(){const [,s]=await j('/api/state');S=s;$('P').max=s.slots;
  $('log').textContent=(s.log.length?s.log.join('\n'):'Ready. Check the cluster, then run.')+(s.busy?`\n… running, ${s.elapsed} s`:'');$('log').scrollTop=1e9;
- $('runBtn').disabled=$('checkBtn').disabled=s.busy;renderCluster(s.cluster);
+ $('runBtn').disabled=$('checkBtn').disabled=s.busy;renderCluster(s);
  if(s.result&&s.result.id!=lastResult){lastResult=s.result.id;renderResult(s.result);}renderHistory(s.history);
  if(s.busy||busyBefore)setTimeout(poll,700);busyBefore=s.busy;if(!s.busy)est();}
-async function ctx(){const [,c]=await j('/api/context');let h='';
- if(c.links.length){h+='<table><tr><th>Link</th><th>Latency</th><th>Bandwidth</th></tr>';for(const l of c.links)h+=`<tr><td>${l.link}</td><td class="num">${l.ts_ms} ms</td><td class="num">${l.mbps} MB/s</td></tr>`;h+='</table>';}
- if(c.membw.length){h+='<table style="margin-top:8px"><tr><th>VM</th><th>Memory, 1 core</th></tr>';for(const m of c.membw)h+=`<tr><td>${m.vm}</td><td class="num">${m.gbs} GB/s</td></tr>`;h+='</table>';}
- h+='<p class="mute" style="margin:8px 0 0">Inside one VM a message costs 0.25 µs, between VMs about 50 ms: communication should dominate.</p>';$('context').innerHTML=h;}
+async function ctx(){const [,c]=await j('/api/context');let h='<table><tr><th>Link</th><th>Latency</th><th>Bandwidth</th></tr>';
+ for(const l of c.links)h+=`<tr><td>${l.link}</td><td class="n">${l.ts_ms} ms</td><td class="n">${l.mbps} MB/s</td></tr>`;
+ h+='</table><table style="margin-top:6px"><tr><th>Memory, 1 core</th><th></th></tr>';for(const m of c.membw)h+=`<tr><td>${m.vm}</td><td class="n">${m.gbs} GB/s</td></tr>`;
+ h+='</table><div class="mute" style="margin-top:6px">Inside one VM a message takes 0.25 µs; between VMs about 50 ms.</div>';$('context').innerHTML=h;}
 poll();ctx();
 </script></body></html>
 """
