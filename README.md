@@ -12,7 +12,7 @@ Project components:
 - Part 1: Serial heat solver and numerical verification
 - Part 2: MPI 1D strip decomposition (done, tested on 1 VM and on 3 VMs)
 - Part 3: MPI 2D block decomposition (done, tested on 1 VM and on 3 VMs)
-- Part 4: Parallel performance analysis (pending)
+- Part 4: Parallel performance analysis (done: cross-VM strong and weak scaling, performance model)
 
 ## Requirements
 
