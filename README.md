@@ -615,3 +615,10 @@ Part 5 was not attempted. The nodes are VirtualBox VMs, which cannot use the hos
 - Mark Harb: Parts 2 and 3 (strips and blocks MPI solvers and their correctness tests) and the first part of Part 4 (serial baselines, single-VM strong scaling, cross-VM runner script, first cross-VM runs).
 - Matheos: Parts 0 and 1 (cluster and network measurement, serial solver, convergence study) and the rest of Part 4 (cross-VM runs, analysis, performance model, plots, FINDINGS.md).
 - Maroun: presentation slides, PDF deliverables and the 2-page summary; his VM was the third cluster node.
+
+## Live demo: heat map
+Run any case with `--out`, then plot it (any N):
+
+    mpirun --hostfile docs/hosts_safe -np 6 --mca btl tcp,self --mca btl_tcp_if_include tailscale0 \
+        ./heat_mpi_2d --case 1 --N 256 --r 0.2 --steps 2000 --out /tmp/c1.bin
+    python3 part1/scripts/plot_field.py /tmp/c1.bin
