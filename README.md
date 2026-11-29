@@ -505,14 +505,10 @@ relative difference below 1e-9). `all_communication_plots.png` is a new figure.
 
 ## Current status
 
-- Part 0: ping-pong measurements for the three same-VM cases and the three VM pairs collected and analysed.
-- Part 1: serial solver, convergence and stability experiments completed.
-- Part 2: MPI 1D solver implemented; tested on one VM (82/82) and across three VMs (27/27).
-- Part 3: MPI 2D block solver implemented; tested on one VM (94/94) and across three VMs (18/18). Report questions pending measured data.
-- Part 4: performance analysis pending.
-
-Before final submission, the AI usage logs (`llm_log/`) and the report
-materials must be completed.
+- Parts 0-4 completed; Part 5 (GPU, optional) not attempted (see below).
+- Correctness: strips 82/82 (one VM) and 27/27 (three VMs); blocks 94/94 and 18/18.
+- Report: `report/report.pdf`; slides: `report/slides.pdf` / `.pptx`; summary: `report/Project_Summary.docx`; background-notes solutions: `solutions/solutions.pdf`.
+- LLM logs: `llm_log/`.
 
 ## Part 4 — Performance evaluation
 
@@ -613,12 +609,6 @@ Part 5 was not attempted. The nodes are VirtualBox VMs, which cannot use the hos
 ## Background-notes solutions
 
 `solutions/solutions.pdf` contains the solutions to the background notes. `solutions/numerics.py` produces the numbers used in it (run `python3 solutions/numerics.py`).
-
-## Team contributions
-
-- Mark Harb: Parts 2 and 3 (strips and blocks MPI solvers and their correctness tests) and the first part of Part 4 (serial baselines, single-VM strong scaling, cross-VM runner script, first cross-VM runs).
-- Matheos: Parts 0 and 1 (cluster and network measurement, serial solver, convergence study) and the rest of Part 4 (cross-VM runs, analysis, performance model, plots, FINDINGS.md).
-- Maroun: presentation slides, PDF deliverables and the 2-page summary; his VM was the third cluster node.
 
 ## Team contributions
 
