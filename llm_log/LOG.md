@@ -21,3 +21,8 @@ Format per entry: date/time, team member, tool and model, prompt, response, file
   .gitignore, AGENTS.md, CLAUDE.md, Makefile (debug target added)
 - Verified by the team: pass=82 fail=0 (one VM), pass=27 fail=0 (three VMs), identical
   binary SHA-256 on all three VMs
+
+## Full transcripts
+The complete AI conversations of all three members (Mark, Matheos, Maroun) contain
+credentials and unrelated personal chats, so they are not in the public repository.
+They were sent to the instructor directly as a zip file (llm_log_full.zip) on Teams.
