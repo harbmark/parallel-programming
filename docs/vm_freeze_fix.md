@@ -129,6 +129,6 @@ Core isolation details) and restart Windows. Check:
 
 | Laptop | Affected (NEM)? | Fix applied | Undone after the course |
 |---|---|---|---|
-| Mark | yes (2026-11-29). `Microsoft-Hyper-V-All` not present (Windows Home): skip that line when undoing. Memory integrity was already off. VBS was running (status 2). Which features were on before was not recorded: when undoing, re-enable VirtualMachinePlatform and HypervisorPlatform | 2026-11-29: hypervisorlaunchtype off, features disabled, powercfg; restart pending | |
+| Mark | yes (2026-11-29): VBS with System Guard Secure Launch keeps Hyper-V on (BitLocker on). `Microsoft-Hyper-V-All` not present (Windows Home); Memory integrity already off | Tried hypervisorlaunchtype off + features off; no effect because of VBS. Reverted the same day (hypervisorlaunchtype auto, VirtualMachinePlatform and HypervisorPlatform re-enabled, BitLocker suspended for one reboot). Decision: no security settings changed; launch the demo from an unaffected laptop | nothing left to undo (keep or reset the powercfg exception) |
 | Matheos | | | |
 | Maroun | | | |
