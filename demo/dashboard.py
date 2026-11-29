@@ -81,7 +81,10 @@ def mpirun_prefix(p):
     return ["mpirun", "--hostfile", args.hostfile, "-np", str(p), "--map-by", "node",
             "--mca", "btl", "tcp,self",
             "--mca", "btl_tcp_if_include", "tailscale0",
-            "--mca", "oob_tcp_if_include", "tailscale0"]
+            "--mca", "oob_tcp_if_include", "tailscale0",
+            # waiting ranks give the CPU back instead of spinning: the 2-vCPU VMs
+            # froze under spinning ranks (report, section 6; README, Part 3)
+            "--mca", "mpi_yield_when_idle", "1"]
 
 
 def parse_kv(line):
