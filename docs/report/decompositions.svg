@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 550" width="2040" height="1100" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/></marker>
+  </defs>
+  <rect width="1020" height="550" fill="#fff"/>
+  <!-- Strips -->
+  <text x="40" y="34" font-size="20" font-weight="bold" fill="#111">(a) Strips: heat_mpi_1d, P = 3</text>
+  <text x="40" y="58" font-size="14" fill="#444">ghost row above/below each strip · 2 messages per interior rank</text>
+  <g font-size="15">
+    <rect x="60" y="80" width="300" height="110" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="210" y="140" text-anchor="middle" fill="#1E3A8A" font-weight="bold">rank 2</text>
+    <rect x="60" y="190" width="300" height="14" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="60" y="230" width="300" height="14" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="60" y="244" width="300" height="110" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+    <text x="210" y="304" text-anchor="middle" fill="#3730A3" font-weight="bold">rank 1</text>
+    <rect x="60" y="354" width="300" height="14" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="60" y="394" width="300" height="14" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="60" y="408" width="300" height="80" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2"/>
+    <text x="210" y="453" text-anchor="middle" fill="#1E3A8A" font-weight="bold">rank 0</text>
+    <path d="M380 200 C 420 205, 420 230, 380 236" fill="none" stroke="#C2410C" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+    <path d="M380 364 C 420 369, 420 394, 380 400" fill="none" stroke="#C2410C" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+    <text x="425" y="222" fill="#C2410C">MPI_Sendrecv</text>
+    <text x="425" y="386" fill="#C2410C">MPI_Sendrecv</text>
+    <text x="425" y="240" font-size="13" fill="#444">row of N+1 doubles</text>
+  </g>
+  <!-- Blocks -->
+  <text x="560" y="34" font-size="20" font-weight="bold" fill="#111">(b) Blocks: heat_mpi_2d, 2 × 2 grid</text>
+  <text x="560" y="58" font-size="14" fill="#444">ghost on each cut side · ≤ 4 messages · no corners</text>
+  <g font-size="15">
+    <!-- top-left -->
+    <rect x="580" y="80" width="160" height="170" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="740" y="80" width="12" height="170" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="580" y="250" width="160" height="12" fill="#FDE68A" stroke="#92400E"/>
+    <text x="660" y="170" text-anchor="middle" fill="#1E3A8A" font-weight="bold">(0,1)</text>
+    <!-- top-right -->
+    <rect x="830" y="80" width="160" height="170" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+    <rect x="818" y="80" width="12" height="170" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="830" y="250" width="160" height="12" fill="#FDE68A" stroke="#92400E"/>
+    <text x="910" y="170" text-anchor="middle" fill="#3730A3" font-weight="bold">(1,1)</text>
+    <!-- bottom-left -->
+    <rect x="580" y="340" width="160" height="170" fill="#E0E7FF" stroke="#3730A3" stroke-width="2"/>
+    <rect x="740" y="340" width="12" height="170" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="580" y="328" width="160" height="12" fill="#FDE68A" stroke="#92400E"/>
+    <text x="660" y="430" text-anchor="middle" fill="#3730A3" font-weight="bold">(0,0)</text>
+    <!-- bottom-right -->
+    <rect x="830" y="340" width="160" height="170" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="818" y="340" width="12" height="170" fill="#FDE68A" stroke="#92400E"/>
+    <rect x="830" y="328" width="160" height="12" fill="#FDE68A" stroke="#92400E"/>
+    <text x="910" y="430" text-anchor="middle" fill="#1E3A8A" font-weight="bold">(1,0)</text>
+    <!-- exchanges -->
+    <line x1="758" y1="165" x2="812" y2="165" stroke="#C2410C" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="758" y1="425" x2="812" y2="425" stroke="#C2410C" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="660" y1="268" x2="660" y2="324" stroke="#C2410C" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="910" y1="268" x2="910" y2="324" stroke="#C2410C" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+    <text x="580" y="532" font-size="13" fill="#444">row: contiguous · column: MPI_Type_vector (strided)</text>
+  </g>
+  <!-- legend -->
+  <rect x="40" y="522" width="18" height="12" fill="#FDE68A" stroke="#92400E"/>
+  <text x="64" y="533" font-size="13" fill="#444">ghost cells</text>
+  <line x1="160" y1="528" x2="200" y2="528" stroke="#C2410C" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="208" y="533" font-size="13" fill="#444">halo exchange each step</text>
+</svg>
