@@ -187,7 +187,7 @@ def per_step_guess(p):
 
 def estimate(n, p, mode, value):
     steps = steps_for(n, mode, value)
-    secs = 2 * (steps * per_step_guess(p) + (0 if args.local else STARTUP_S))
+    secs = steps * per_step_guess(p) + (0 if args.local else STARTUP_S)   # one case
     return steps, secs
 
 
@@ -241,14 +241,14 @@ def check_cluster():
             state["busy"] = False
 
 
-def run_demo(n, p, decomp, mode, value):
+def run_demo(n, p, decomp, mode, value, which=("1", "2")):
     try:
         with state_lock:
             rid = state["next_id"]; state["next_id"] += 1
         time_opt = ["--steps", str(int(value))] if mode == "steps" else ["--T", str(value)]
         common = ["--N", str(n), "--r", str(R)] + time_opt
         cases = []
-        head = {"id": rid, "N": n, "P": p, "decomp": decomp, "time": " ".join(time_opt)}
+        head = {"id": rid, "N": n, "P": p, "decomp": decomp, "time": " ".join(time_opt), "which": list(which)}
 
         def publish(running):
             with state_lock:
@@ -256,7 +256,7 @@ def run_demo(n, p, decomp, mode, value):
                 state["running_case"] = running
                 state["case_started"] = time.time()
                 state["rev"] += 1
-        for case in ("1", "2"):
+        for case in which:
             if current["stopped"]:
                 break
             ser = f"{OUT}/run{rid}_case{case}_serial.bin"
@@ -370,7 +370,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 n, p = int(q["N"][0]), int(q["P"][0])
                 steps, secs = estimate(n, p, q["mode"][0], q["value"][0])
-                return self.send(200, json.dumps({"steps": steps, "seconds": round(secs)}))
+                return self.send(200, json.dumps({"steps": steps, "seconds": round(secs), "both": round(2 * secs)}))
             except (KeyError, ValueError):
                 return self.send(400, json.dumps({"error": "bad input"}))
         if u.path == "/api/field":
@@ -414,13 +414,17 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("strips need P <= N - 1")
                 if mode not in ("steps", "T") or float(value) <= 0:
                     raise ValueError("give a positive number of steps or a positive T")
+                which = [c for c in ("1", "2") if c in req.get("cases", ["1", "2"])]
+                if not which:
+                    raise ValueError("choose Case 1, Case 2 or both")
                 steps, secs = estimate(n, p, mode, value)
+                secs *= len(which)
                 if secs > MAX_SECONDS and not req.get("force"):
                     raise ValueError(f"estimated {secs:.0f} s ({steps} steps per case): too long for "
                                      f"the demo. Use steps = 100, or tick 'run anyway'.")
             except (KeyError, ValueError) as ex:
                 return self.send(400, json.dumps({"error": str(ex)}))
-            ok = start("run", run_demo, n, p, decomp, mode, value)
+            ok = start("run", run_demo, n, p, decomp, mode, value, tuple(which))
             return self.send(200 if ok else 409, json.dumps({"started": ok}))
         self.send(404, json.dumps({"error": "not found"}))
 
@@ -448,6 +452,7 @@ button{font:inherit;font-weight:600;border:0;border-radius:10px;cursor:pointer}
 .seg button{background:transparent;color:var(--mute);padding:6px 14px;border-radius:7px;font-size:14px}
 .seg button.on{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--blue)}
 .stop{background:#5a1f1b;border-color:#a8433b;padding:10px 18px;font-size:15px}
+.one{padding:5px 12px;font-size:13px;border-color:var(--accent);color:var(--accent)}
 .run{background:var(--accent);color:#1b1206;padding:10px 26px;font-size:16px;border-radius:11px}
 .side{display:flex;flex-direction:column;gap:6px;margin-left:auto;align-items:flex-end}
 .est{font-size:13px;color:var(--mute)}.est b{color:var(--ink)}.err{color:var(--bad);font-size:13px}
@@ -492,7 +497,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{max-height:170px
  <div class="f"><label id="valueLbl">T</label><input id="value" value="0.01"></div>
  <div class="side"><div class="est" id="est"></div><div class="err" id="err"></div>
   <div style="display:flex;gap:8px"><button class="btn stop" id="stopBtn" onclick="stopRun()" style="display:none">Stop</button>
-  <button class="run" id="runBtn" onclick="run()">Run Cases 1 and 2</button></div></div>
+  <button class="run" id="runBtn" onclick="run(['1','2'])">Run both cases</button></div></div>
  <div class="presets" style="width:100%">Quick:
   <button class="btn" onclick="preset(64,3,'blocks','T','0.01')">N 64 · P 3 · blocks</button>
   <button class="btn" onclick="preset(64,3,'strips','T','0.01')">N 64 · P 3 · strips</button>
@@ -502,10 +507,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{max-height:170px
 </section>
 
 <section class="maps">
- <div class="map" id="m1"><div class="top"><h3>Case 1<small>four hot edges</small></h3><span class="badge wait" id="b1">not run</span></div>
+ <div class="map" id="m1"><div class="top"><h3>Case 1<small>four hot edges</small></h3><span style="display:flex;gap:8px;align-items:center"><span class="badge wait" id="b1">not run</span><button class="btn one" id="run1" onclick="run(['1'])">Run Case 1</button></span></div>
   <div class="canvasbox"><canvas id="cv1"></canvas><div class="placeholder" id="ph1">Run to see the temperature field</div></div>
   <div class="legend">0<canvas id="lg1"></canvas>1</div><div id="s1" style="width:100%"></div></div>
- <div class="map" id="m2"><div class="top"><h3>Case 2<small>hot top and bottom, cold sides</small></h3><span class="badge wait" id="b2">not run</span></div>
+ <div class="map" id="m2"><div class="top"><h3>Case 2<small>hot top and bottom, cold sides</small></h3><span style="display:flex;gap:8px;align-items:center"><span class="badge wait" id="b2">not run</span><button class="btn one" id="run2" onclick="run(['2'])">Run Case 2</button></span></div>
   <div class="canvasbox"><canvas id="cv2"></canvas><div class="placeholder" id="ph2">Run to see the temperature field</div></div>
   <div class="legend">0<canvas id="lg2"></canvas>1</div><div id="s2" style="width:100%"></div></div>
 </section>
@@ -531,12 +536,12 @@ async function stopRun(){await j('/api/stop',{method:'POST'});poll();}
 async function check(){$('err').textContent='';const [c]=await j('/api/check',{method:'POST'});if(c==409)$('err').textContent='Busy: wait for the current run.';poll();}
 function preset(n,p,d,m,v){$('N').value=n;$('P').value=p;decomp=d;mode=m;setSeg('decompSeg',d);setSeg('modeSeg',m);$('valueLbl').textContent=m=='T'?'T':'Steps';$('value').value=v;est();}
 async function est(){const q=`N=${$('N').value}&P=${$('P').value}&mode=${mode}&value=${$('value').value}`;const [c,e]=await j('/api/estimate?'+q);
- if(c!=200){$('est').textContent='';return;}$('est').innerHTML=`${e.steps} steps per case · about <b>${e.seconds} s</b>`+(e.seconds>S.max_seconds?' · <span style="color:var(--bad)">too long for the demo</span>':'');}
+ if(c!=200){$('est').textContent='';return;}$('est').innerHTML=`${e.steps} steps · about <b>${e.seconds} s</b> per case, <b>${e.both} s</b> for both`+(e.both>S.max_seconds?' · <span style="color:var(--bad)">too long for the demo</span>':'');}
 ['N','P','value'].forEach(i=>$(i).addEventListener('input',est));
-async function run(){$('err').textContent='';const body={N:+$('N').value,P:+$('P').value,decomp,mode,value:$('value').value,force:$('force').checked};
+async function run(which){$('err').textContent='';const body={N:+$('N').value,P:+$('P').value,decomp,mode,value:$('value').value,force:$('force').checked,cases:which};
  const [c,r]=await j('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(c==400)$('err').textContent=r.error;else if(c==409)$('err').textContent='Busy: wait for the current run.';
- else{resetMaps();for(const k of [1,2]){$('b'+k).className='badge wait';$('b'+k).textContent=k==1?'starting…':'next';}}poll();}
+ else{resetMaps(which);which.forEach((k,i)=>{$('b'+k).className='badge wait';$('b'+k).textContent=i==0?'starting…':'next';});}poll();}
 function renderCluster(s){const cl=s.cluster;let h='';
  if(!cl){h=`<span class="chip mute">${s.local?'rehearsal: one machine':s.hosts.join(' · ')+' · '+s.slots+' slots'}</span>`;}
  else{for(const [k,v] of Object.entries(cl.placement))h+=`<span class="chip"><b>${k}</b> · ${v} rank${v>1?'s':''}</span>`;
@@ -551,7 +556,7 @@ async function drawField(name,k){const [c,f]=await j('/api/field?name='+encodeUR
  canvas.onmousemove=e=>{const b=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*w),y=h-1-Math.floor((e.clientY-b.top)/b.height*h);
   if(rows[y]&&rows[y][x]!==undefined)$('hover').textContent=`Case ${k}: x = ${(x*f.sampled/f.N).toFixed(3)}, y = ${(y*f.sampled/f.N).toFixed(3)}, u = ${rows[y][x].toFixed(4)}`;};
  canvas.onmouseleave=()=>$('hover').textContent='';}
-function resetMaps(){for(const k of [1,2]){$('ph'+k).style.display='';$('ph'+k).textContent='Running on the cluster…';$('s'+k).innerHTML='';const c=$('cv'+k);c.getContext('2d').clearRect(0,0,c.width,c.height);}}
+function resetMaps(which){for(const k of which.map(Number)){$('ph'+k).style.display='';$('ph'+k).textContent='Running on the cluster…';$('s'+k).innerHTML='';const c=$('cv'+k);c.getContext('2d').clearRect(0,0,c.width,c.height);}}
 function renderResult(r){if(!r)return;for(const c of r.cases){const k=c.case,b=$('b'+k);
   if(!c.ok){const st=(c.error||'').includes('stopped');b.className='badge '+(st?'wait':'badb');b.textContent=st?'stopped':'failed';$('s'+k).innerHTML=`<div class="note" style="color:var(--bad)">${(c.error||'').replace(/</g,'&lt;')}</div>`;continue;}
   const kv=c.kv,spread=Math.sqrt(4*kv.T);b.className='badge '+(c.identical?'good':'badb');b.textContent=c.identical?'✓ bit-identical to serial':'differs from serial';
@@ -565,11 +570,11 @@ function renderHistory(hs){if(!hs.length)return;let h='<table><tr><th>#</th><th>
  $('history').innerHTML=h+'</table>';}
 async function poll(){const [,s]=await j('/api/state');S=s;$('P').max=s.slots;
  $('log').textContent=(s.log.length?s.log.join('\n'):'Ready. Check the cluster, then run.')+(s.busy?`\n… running, ${s.elapsed} s`:'');$('log').scrollTop=1e9;
- $('runBtn').disabled=$('checkBtn').disabled=s.busy;$('stopBtn').style.display=s.busy?'':'none';
+ $('runBtn').disabled=$('checkBtn').disabled=$('run1').disabled=$('run2').disabled=s.busy;$('stopBtn').style.display=s.busy?'':'none';
  if(!s.busy)for(const k of [1,2]){const t=$('b'+k).textContent;if(t.startsWith('running')||t=='next'||t=='starting…'){$('b'+k).className='badge wait';$('b'+k).textContent='stopped';}}renderCluster(s);
- if(s.result&&s.rev!=lastRev){lastRev=s.rev;if(s.result.id!=lastId){lastId=s.result.id;resetMaps();}renderResult(s.result);}
+ if(s.result&&s.rev!=lastRev){lastRev=s.rev;if(s.result.id!=lastId){lastId=s.result.id;resetMaps(s.result.which||['1','2']);}renderResult(s.result);}
  if(s.busy&&s.running_case){const b=$('b'+s.running_case);b.className='badge wait';b.textContent=`running · ${s.case_elapsed} s`;
-  const o=s.running_case=='1'?'2':'1';if(!s.result.cases.find(c=>c.case==o)){$('b'+o).className='badge wait';$('b'+o).textContent='next';}}
+  const o=s.running_case=='1'?'2':'1';if((s.result.which||[]).includes(o)&&!s.result.cases.find(c=>c.case==o)){$('b'+o).className='badge wait';$('b'+o).textContent='next';}}
  renderHistory(s.history);
  if(s.busy||busyBefore)setTimeout(poll,700);busyBefore=s.busy;if(!s.busy)est();}
 async function ctx(){const [,c]=await j('/api/context');let h='<table><tr><th>Link</th><th>Latency</th><th>Bandwidth</th></tr>';
