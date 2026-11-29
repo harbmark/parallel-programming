@@ -120,7 +120,7 @@ def context():
 state_lock = threading.Lock()
 run_lock = threading.Lock()
 state = {"busy": False, "kind": None, "log": [], "started": 0.0, "result": None,
-         "history": [], "cluster": None, "next_id": 1}
+         "history": [], "cluster": None, "next_id": 1, "rev": 0, "running_case": None, "case_started": 0.0}
 current = {"proc": None, "stopped": False}   # the running command, for the Stop button
 
 
@@ -245,12 +245,21 @@ def run_demo(n, p, decomp, mode, value):
         time_opt = ["--steps", str(int(value))] if mode == "steps" else ["--T", str(value)]
         common = ["--N", str(n), "--r", str(R)] + time_opt
         cases = []
+        head = {"id": rid, "N": n, "P": p, "decomp": decomp, "time": " ".join(time_opt)}
+
+        def publish(running):
+            with state_lock:
+                state["result"] = dict(head, cases=list(cases))
+                state["running_case"] = running
+                state["case_started"] = time.time()
+                state["rev"] += 1
         for case in ("1", "2"):
             if current["stopped"]:
                 break
             ser = f"{OUT}/run{rid}_case{case}_serial.bin"
             par = f"{OUT}/run{rid}_case{case}_{decomp}.bin"
             cmd = mpirun_prefix(p) + ["./heat", "--case", case] + common + ["--decomp", decomp, "--out", par]
+            publish(case)
             log(f"== Case {case}: N={n} P={p} {decomp} {' '.join(time_opt)}")
             log("   $ " + " ".join(cmd))
             t0 = time.time()
@@ -269,8 +278,9 @@ def run_demo(n, p, decomp, mode, value):
             cases.append({"case": case, "ok": True, "identical": same, "kv": kv, "wall": round(wall, 1),
                           "comm_share": round(100 * t_comm / t_total, 2) if t_total > 0 else 0,
                           "field": f"run{rid}_case{case}_{decomp}.bin"})
+        publish(None)
         ok = [c for c in cases if c["ok"]]
-        result = {"id": rid, "N": n, "P": p, "decomp": decomp, "time": " ".join(time_opt), "cases": cases}
+        result = dict(head, cases=cases)
         with state_lock:
             state["result"] = result
             for c in ok:
@@ -286,6 +296,7 @@ def run_demo(n, p, decomp, mode, value):
     finally:
         with state_lock:
             state["busy"] = False
+            state["running_case"] = None
 
 
 def start(kind, target, *a):
@@ -344,7 +355,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, PAGE, "text/html; charset=utf-8")
         if u.path == "/api/state":
             with state_lock:
-                s = dict(state, elapsed=round(time.time() - state["started"], 1) if state["busy"] else None)
+                s = dict(state, elapsed=round(time.time() - state["started"], 1) if state["busy"] else None,
+                         case_elapsed=round(time.time() - state["case_started"]) if state["running_case"] else None)
                 s["log"] = list(state["log"]); s["history"] = list(state["history"])
             s.update(hosts=HOSTS, slots=SLOTS, local=args.local, hostfile=args.hostfile,
                      max_seconds=MAX_SECONDS)
@@ -503,7 +515,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{max-height:170px
 </section>
 </div>
 <script>
-const $=id=>document.getElementById(id);let S={},lastResult=0,busyBefore=false,decomp='blocks',mode='T';
+const $=id=>document.getElementById(id);let S={},lastRev=-1,lastId=0,busyBefore=false,decomp='blocks',mode='T';
 const INF=[[0,0,4],[40,11,84],[101,21,110],[159,42,99],[212,72,66],[245,125,21],[250,193,39],[252,255,164]];
 function cmap(t){t=Math.max(0,Math.min(1,t))*(INF.length-1);const i=Math.min(Math.floor(t),INF.length-2),f=t-i,a=INF[i],b=INF[i+1];return a.map((v,k)=>Math.round(v+(b[k]-v)*f));}
 function fmt(x){x=+x;return x>=100?x.toFixed(0):x>=10?x.toFixed(1):x>=1?x.toFixed(2):x.toPrecision(2);}
@@ -521,7 +533,7 @@ async function est(){const q=`N=${$('N').value}&P=${$('P').value}&mode=${mode}&v
 async function run(){$('err').textContent='';const body={N:+$('N').value,P:+$('P').value,decomp,mode,value:$('value').value,force:$('force').checked};
  const [c,r]=await j('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(c==400)$('err').textContent=r.error;else if(c==409)$('err').textContent='Busy: wait for the current run.';
- else for(const k of [1,2]){$('b'+k).className='badge wait';$('b'+k).textContent='running…';}poll();}
+ else{resetMaps();for(const k of [1,2]){$('b'+k).className='badge wait';$('b'+k).textContent=k==1?'starting…':'next';}}poll();}
 function renderCluster(s){const cl=s.cluster;let h='';
  if(!cl){h=`<span class="chip mute">${s.local?'rehearsal: one machine':s.hosts.join(' · ')+' · '+s.slots+' slots'}</span>`;}
  else{for(const [k,v] of Object.entries(cl.placement))h+=`<span class="chip"><b>${k}</b> · ${v} rank${v>1?'s':''}</span>`;
@@ -536,6 +548,7 @@ async function drawField(name,k){const [c,f]=await j('/api/field?name='+encodeUR
  canvas.onmousemove=e=>{const b=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*w),y=h-1-Math.floor((e.clientY-b.top)/b.height*h);
   if(rows[y]&&rows[y][x]!==undefined)$('hover').textContent=`Case ${k}: x = ${(x*f.sampled/f.N).toFixed(3)}, y = ${(y*f.sampled/f.N).toFixed(3)}, u = ${rows[y][x].toFixed(4)}`;};
  canvas.onmouseleave=()=>$('hover').textContent='';}
+function resetMaps(){for(const k of [1,2]){$('ph'+k).style.display='';$('ph'+k).textContent='Running on the cluster…';$('s'+k).innerHTML='';const c=$('cv'+k);c.getContext('2d').clearRect(0,0,c.width,c.height);}}
 function renderResult(r){if(!r)return;for(const c of r.cases){const k=c.case,b=$('b'+k);
   if(!c.ok){const st=(c.error||'').includes('stopped');b.className='badge '+(st?'wait':'badb');b.textContent=st?'stopped':'failed';$('s'+k).innerHTML=`<div class="note" style="color:var(--bad)">${(c.error||'').replace(/</g,'&lt;')}</div>`;continue;}
   const kv=c.kv,spread=Math.sqrt(4*kv.T);b.className='badge '+(c.identical?'good':'badb');b.textContent=c.identical?'✓ bit-identical to serial':'differs from serial';
@@ -550,8 +563,11 @@ function renderHistory(hs){if(!hs.length)return;let h='<table><tr><th>#</th><th>
 async function poll(){const [,s]=await j('/api/state');S=s;$('P').max=s.slots;
  $('log').textContent=(s.log.length?s.log.join('\n'):'Ready. Check the cluster, then run.')+(s.busy?`\n… running, ${s.elapsed} s`:'');$('log').scrollTop=1e9;
  $('runBtn').disabled=$('checkBtn').disabled=s.busy;$('stopBtn').style.display=s.busy?'':'none';
- if(!s.busy)for(const k of [1,2])if($('b'+k).textContent=='running…'){$('b'+k).className='badge wait';$('b'+k).textContent=s.result?$('b'+k).dataset.prev||'not run':'not run';}renderCluster(s);
- if(s.result&&s.result.id!=lastResult){lastResult=s.result.id;renderResult(s.result);}renderHistory(s.history);
+ if(!s.busy)for(const k of [1,2]){const t=$('b'+k).textContent;if(t.startsWith('running')||t=='next'||t=='starting…'){$('b'+k).className='badge wait';$('b'+k).textContent='stopped';}}renderCluster(s);
+ if(s.result&&s.rev!=lastRev){lastRev=s.rev;if(s.result.id!=lastId){lastId=s.result.id;resetMaps();}renderResult(s.result);}
+ if(s.busy&&s.running_case){const b=$('b'+s.running_case);b.className='badge wait';b.textContent=`running · ${s.case_elapsed} s`;
+  const o=s.running_case=='1'?'2':'1';if(!s.result.cases.find(c=>c.case==o)){$('b'+o).className='badge wait';$('b'+o).textContent='next';}}
+ renderHistory(s.history);
  if(s.busy||busyBefore)setTimeout(poll,700);busyBefore=s.busy;if(!s.busy)est();}
 async function ctx(){const [,c]=await j('/api/context');let h='<table><tr><th>Link</th><th>Latency</th><th>Bandwidth</th></tr>';
  for(const l of c.links)h+=`<tr><td>${l.link}</td><td class="n">${l.ts_ms} ms</td><td class="n">${l.mbps} MB/s</td></tr>`;
