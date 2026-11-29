@@ -31,9 +31,26 @@ make
 ```
 
 This builds:
-- `heat`: serial solver
+- `heat`: the program to run, for all three decompositions (`--decomp serial`, `strips` or `blocks`)
 - `heat_mpi_1d`: MPI 1D strips solver
 - `heat_mpi_2d`: MPI 2D blocks solver
+
+`heat` computes the serial case itself. With `--decomp strips` it replaces
+itself with `heat_mpi_1d`, and with `--decomp blocks` with `heat_mpi_2d`
+(same arguments, looked up next to `heat`), so one command works for every
+case:
+
+```
+./heat --case 2 --N 1024 --r 0.2 --steps 500 --decomp serial
+mpirun -np 4 ./heat --case 2 --N 1024 --r 0.2 --steps 500 --decomp strips
+mpirun -np 4 ./heat --case 2 --N 1024 --r 0.2 --steps 500 --decomp blocks
+```
+
+Under `mpirun` every rank does this before MPI starts, so the run is exactly
+the same as starting `heat_mpi_1d` or `heat_mpi_2d` directly (checked bit for
+bit by `part3/scripts/run_heat_decomp_check.sh`: 162 of 162, log in
+`part3/results/heat_decomp_check.log`). The two MPI programs can still be
+started directly, as in the examples below.
 
 Optional debug build (prints the ghost rows, see "Debugging the halo exchange"):
 
@@ -116,7 +133,7 @@ Case V reports the maximum and the discrete L2 error.
 | `--steps` | fixed number of time steps | `500` if neither `--steps` nor `--T` is given |
 | `--T` | final time; the steps are `ceil(T/dt)` and dt is then set to `T/steps`, so r is never exceeded | not set |
 | `--out` | file for the final field (optional) | no file written |
-| `--decomp` | `serial` (serial program), `strips` (`heat_mpi_1d`; `1d` is accepted as an alias), `blocks` (`heat_mpi_2d`; `2d` is accepted as an alias) | `1d` in `heat_mpi_1d`, `blocks` in `heat_mpi_2d` |
+| `--decomp` | `serial`, `strips` or `blocks` (`1d` and `2d` are accepted as aliases). In `heat`, `strips` runs `heat_mpi_1d` and `blocks` runs `heat_mpi_2d` | `serial` in `heat`, `1d` in `heat_mpi_1d`, `blocks` in `heat_mpi_2d` |
 | `--allow-unstable` | serial program only: allow r > 0.25 for the stability experiment | off |
 
 `--steps` and `--T` cannot be used together. The strips solver needs
@@ -214,7 +231,7 @@ rows and writes the whole grid.
 ### Running on one VM
 
 ```
-mpirun -np 4 ./heat_mpi_1d --case V --N 64 --r 0.2 --steps 100 --decomp strips
+mpirun -np 4 ./heat --case V --N 64 --r 0.2 --steps 100 --decomp strips      # same as ./heat_mpi_1d
 mpirun -np 3 ./heat_mpi_1d --case V --N 9 --r 0.2 --steps 100 --decomp strips   # uneven strips
 ```
 
@@ -355,7 +372,7 @@ identical to the serial one for any P.
 ### Running on one VM
 
 ```
-mpirun -np 4 ./heat_mpi_2d --case V --N 64 --r 0.2 --steps 100 --decomp blocks
+mpirun -np 4 ./heat --case V --N 64 --r 0.2 --steps 100 --decomp blocks      # same as ./heat_mpi_2d
 ```
 
 ### Running on the cluster
@@ -414,7 +431,7 @@ The one-machine suites were then rerun on the final binaries on a
 separate 4-core machine with the same software (Ubuntu 24.04.5, GCC 13.3.0, Open MPI 4.1.6). The build
 there gave byte-identical binaries (same SHA-256 as above for
 `heat_mpi_2d`, and `e053a6e5ee185835e6a88b4b444c2ab923854233524d6b1ee83fa49f5856e722`
-for `heat_mpi_1d`), and both suites passed: blocks `pass=94 fail=0`
+for `heat_mpi_1d`), and both suites passed (rerun again after `heat` gained the `--decomp strips|blocks` hand-over, with the same result): blocks `pass=94 fail=0`
 (`part3/results/mpi_blocks_correctness_final_binary.log`) and strips
 `pass=82 fail=0` (`part2/results/mpi_strips_correctness_final_binary.log`).
 

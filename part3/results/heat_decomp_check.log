@@ -1,0 +1,169 @@
+# part3/scripts/run_heat_decomp_check.sh  2026-11-29T19:04:38+00:00  host=vm
+7a7fce8af937e9afd9a829308f04bbfc300529791aa544d7649c023949737256  heat
+e053a6e5ee185835e6a88b4b444c2ab923854233524d6b1ee83fa49f5856e722  heat_mpi_1d
+42cd5a3da4f51cd3871438ca195a796a0fbe4dc84139d774762b301030b1a255  heat_mpi_2d
+mpirun (Open MPI) 4.1.6
+# reference serial build: heat from commit 4543df6 (before the --decomp change) (c01c2f6f0ec3deccec8dba5b66dbe613c94b18b98b577977f2ef3db7448bd138)
+PASS serial-unchanged case=1 N=8 --steps 100
+PASS serial-unchanged case=1 N=8 --T 0.01
+PASS serial-unchanged case=1 N=17 --steps 100
+PASS serial-unchanged case=1 N=17 --T 0.01
+PASS serial-unchanged case=1 N=65 --steps 100
+PASS serial-unchanged case=1 N=65 --T 0.01
+PASS serial-unchanged case=2 N=8 --steps 100
+PASS serial-unchanged case=2 N=8 --T 0.01
+PASS serial-unchanged case=2 N=17 --steps 100
+PASS serial-unchanged case=2 N=17 --T 0.01
+PASS serial-unchanged case=2 N=65 --steps 100
+PASS serial-unchanged case=2 N=65 --T 0.01
+PASS serial-unchanged case=V N=8 --steps 100
+PASS serial-unchanged case=V N=8 --T 0.01
+PASS serial-unchanged case=V N=17 --steps 100
+PASS serial-unchanged case=V N=17 --T 0.01
+PASS serial-unchanged case=V N=65 --steps 100
+PASS serial-unchanged case=V N=65 --T 0.01
+PASS decomp=strips case=1 N=9 P=1
+PASS decomp=strips case=1 N=9 P=2
+PASS decomp=strips case=1 N=9 P=3
+PASS decomp=strips case=1 N=9 P=4
+PASS decomp=strips case=1 N=17 P=1
+PASS decomp=strips case=1 N=17 P=2
+PASS decomp=strips case=1 N=17 P=3
+PASS decomp=strips case=1 N=17 P=4
+PASS decomp=strips case=1 N=65 P=1
+PASS decomp=strips case=1 N=65 P=2
+PASS decomp=strips case=1 N=65 P=3
+PASS decomp=strips case=1 N=65 P=4
+PASS decomp=strips case=2 N=9 P=1
+PASS decomp=strips case=2 N=9 P=2
+PASS decomp=strips case=2 N=9 P=3
+PASS decomp=strips case=2 N=9 P=4
+PASS decomp=strips case=2 N=17 P=1
+PASS decomp=strips case=2 N=17 P=2
+PASS decomp=strips case=2 N=17 P=3
+PASS decomp=strips case=2 N=17 P=4
+PASS decomp=strips case=2 N=65 P=1
+PASS decomp=strips case=2 N=65 P=2
+PASS decomp=strips case=2 N=65 P=3
+PASS decomp=strips case=2 N=65 P=4
+PASS decomp=strips case=V N=9 P=1
+PASS decomp=strips case=V N=9 P=2
+PASS decomp=strips case=V N=9 P=3
+PASS decomp=strips case=V N=9 P=4
+PASS decomp=strips case=V N=17 P=1
+PASS decomp=strips case=V N=17 P=2
+PASS decomp=strips case=V N=17 P=3
+PASS decomp=strips case=V N=17 P=4
+PASS decomp=strips case=V N=65 P=1
+PASS decomp=strips case=V N=65 P=2
+PASS decomp=strips case=V N=65 P=3
+PASS decomp=strips case=V N=65 P=4
+PASS decomp=blocks case=1 N=9 P=1
+PASS decomp=blocks case=1 N=9 P=2
+PASS decomp=blocks case=1 N=9 P=3
+PASS decomp=blocks case=1 N=9 P=4
+PASS decomp=blocks case=1 N=17 P=1
+PASS decomp=blocks case=1 N=17 P=2
+PASS decomp=blocks case=1 N=17 P=3
+PASS decomp=blocks case=1 N=17 P=4
+PASS decomp=blocks case=1 N=65 P=1
+PASS decomp=blocks case=1 N=65 P=2
+PASS decomp=blocks case=1 N=65 P=3
+PASS decomp=blocks case=1 N=65 P=4
+PASS decomp=blocks case=2 N=9 P=1
+PASS decomp=blocks case=2 N=9 P=2
+PASS decomp=blocks case=2 N=9 P=3
+PASS decomp=blocks case=2 N=9 P=4
+PASS decomp=blocks case=2 N=17 P=1
+PASS decomp=blocks case=2 N=17 P=2
+PASS decomp=blocks case=2 N=17 P=3
+PASS decomp=blocks case=2 N=17 P=4
+PASS decomp=blocks case=2 N=65 P=1
+PASS decomp=blocks case=2 N=65 P=2
+PASS decomp=blocks case=2 N=65 P=3
+PASS decomp=blocks case=2 N=65 P=4
+PASS decomp=blocks case=V N=9 P=1
+PASS decomp=blocks case=V N=9 P=2
+PASS decomp=blocks case=V N=9 P=3
+PASS decomp=blocks case=V N=9 P=4
+PASS decomp=blocks case=V N=17 P=1
+PASS decomp=blocks case=V N=17 P=2
+PASS decomp=blocks case=V N=17 P=3
+PASS decomp=blocks case=V N=17 P=4
+PASS decomp=blocks case=V N=65 P=1
+PASS decomp=blocks case=V N=65 P=2
+PASS decomp=blocks case=V N=65 P=3
+PASS decomp=blocks case=V N=65 P=4
+PASS decomp=1d case=1 N=9 P=1
+PASS decomp=1d case=1 N=9 P=2
+PASS decomp=1d case=1 N=9 P=3
+PASS decomp=1d case=1 N=9 P=4
+PASS decomp=1d case=1 N=17 P=1
+PASS decomp=1d case=1 N=17 P=2
+PASS decomp=1d case=1 N=17 P=3
+PASS decomp=1d case=1 N=17 P=4
+PASS decomp=1d case=1 N=65 P=1
+PASS decomp=1d case=1 N=65 P=2
+PASS decomp=1d case=1 N=65 P=3
+PASS decomp=1d case=1 N=65 P=4
+PASS decomp=1d case=2 N=9 P=1
+PASS decomp=1d case=2 N=9 P=2
+PASS decomp=1d case=2 N=9 P=3
+PASS decomp=1d case=2 N=9 P=4
+PASS decomp=1d case=2 N=17 P=1
+PASS decomp=1d case=2 N=17 P=2
+PASS decomp=1d case=2 N=17 P=3
+PASS decomp=1d case=2 N=17 P=4
+PASS decomp=1d case=2 N=65 P=1
+PASS decomp=1d case=2 N=65 P=2
+PASS decomp=1d case=2 N=65 P=3
+PASS decomp=1d case=2 N=65 P=4
+PASS decomp=1d case=V N=9 P=1
+PASS decomp=1d case=V N=9 P=2
+PASS decomp=1d case=V N=9 P=3
+PASS decomp=1d case=V N=9 P=4
+PASS decomp=1d case=V N=17 P=1
+PASS decomp=1d case=V N=17 P=2
+PASS decomp=1d case=V N=17 P=3
+PASS decomp=1d case=V N=17 P=4
+PASS decomp=1d case=V N=65 P=1
+PASS decomp=1d case=V N=65 P=2
+PASS decomp=1d case=V N=65 P=3
+PASS decomp=1d case=V N=65 P=4
+PASS decomp=2d case=1 N=9 P=1
+PASS decomp=2d case=1 N=9 P=2
+PASS decomp=2d case=1 N=9 P=3
+PASS decomp=2d case=1 N=9 P=4
+PASS decomp=2d case=1 N=17 P=1
+PASS decomp=2d case=1 N=17 P=2
+PASS decomp=2d case=1 N=17 P=3
+PASS decomp=2d case=1 N=17 P=4
+PASS decomp=2d case=1 N=65 P=1
+PASS decomp=2d case=1 N=65 P=2
+PASS decomp=2d case=1 N=65 P=3
+PASS decomp=2d case=1 N=65 P=4
+PASS decomp=2d case=2 N=9 P=1
+PASS decomp=2d case=2 N=9 P=2
+PASS decomp=2d case=2 N=9 P=3
+PASS decomp=2d case=2 N=9 P=4
+PASS decomp=2d case=2 N=17 P=1
+PASS decomp=2d case=2 N=17 P=2
+PASS decomp=2d case=2 N=17 P=3
+PASS decomp=2d case=2 N=17 P=4
+PASS decomp=2d case=2 N=65 P=1
+PASS decomp=2d case=2 N=65 P=2
+PASS decomp=2d case=2 N=65 P=3
+PASS decomp=2d case=2 N=65 P=4
+PASS decomp=2d case=V N=9 P=1
+PASS decomp=2d case=V N=9 P=2
+PASS decomp=2d case=V N=9 P=3
+PASS decomp=2d case=V N=9 P=4
+PASS decomp=2d case=V N=17 P=1
+PASS decomp=2d case=V N=17 P=2
+PASS decomp=2d case=V N=17 P=3
+PASS decomp=2d case=V N=17 P=4
+PASS decomp=2d case=V N=65 P=1
+PASS decomp=2d case=V N=65 P=2
+PASS decomp=2d case=V N=65 P=3
+PASS decomp=2d case=V N=65 P=4
+pass=162 fail=0

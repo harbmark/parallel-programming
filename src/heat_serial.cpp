@@ -10,9 +10,55 @@
 #include <string>
 #include <vector>
 
+#include <cerrno>
+#include <cstdlib>
+#include <climits>
+#include <cstring>
+#include <unistd.h>
+
 static bool allow_unstable = false;  // Task 6.7 only: allows r > 0.25
 
+// One program for all three decompositions: with --decomp strips (or 1d) this
+// process replaces itself with heat_mpi_1d, with --decomp blocks (or 2d) with
+// heat_mpi_2d, passing the same arguments. Both are looked up in the directory
+// of this executable. Under mpirun every rank does this before MPI_Init, so
+//   mpirun -np 4 ./heat --decomp blocks ...
+// runs exactly like  mpirun -np 4 ./heat_mpi_2d --decomp blocks ...
+// Serial runs (--decomp serial, the default) continue below unchanged.
+static void run_parallel_program_if_asked(int argc, char** argv) {
+    std::string decomp;
+    for (int k = 1; k + 1 < argc; ++k)
+        if (std::string(argv[k]) == "--decomp") decomp = argv[k + 1];
+
+    std::string program;
+    if (decomp == "strips" || decomp == "1d") program = "heat_mpi_1d";
+    else if (decomp == "blocks" || decomp == "2d") program = "heat_mpi_2d";
+    else return;
+
+    std::string dir = ".";
+    char self[PATH_MAX];
+    const ssize_t n = readlink("/proc/self/exe", self, sizeof(self) - 1);
+    if (n > 0) {
+        self[n] = '\0';
+        std::string path(self);
+        const auto slash = path.rfind('/');
+        if (slash != std::string::npos) dir = path.substr(0, slash);
+    }
+    const std::string target = dir + "/" + program;
+
+    std::vector<char*> args(argv, argv + argc);
+    args[0] = const_cast<char*>(target.c_str());
+    args.push_back(nullptr);
+    execv(target.c_str(), args.data());  // returns only on failure
+
+    std::cerr << "Error: --decomp " << decomp << " runs " << target
+              << ", which could not be started (" << std::strerror(errno)
+              << "). Build it with: make\n";
+    std::exit(1);
+}
+
 int main(int argc, char** argv) {
+    run_parallel_program_if_asked(argc, argv);
     try {
         int N = 64, steps = -1;
         double r = 0.2, T = -1.0;
@@ -41,7 +87,7 @@ int main(int argc, char** argv) {
         if (test != "1" && test != "2" && test != "V")
             throw std::runtime_error("Case must be 1, 2, or V");
         if (decomp != "serial")
-            throw std::runtime_error("Only serial is implemented yet");
+            throw std::runtime_error("--decomp must be serial, strips or blocks");
         if (steps < -1 || T == 0 || (T < 0 && T != -1))
             throw std::runtime_error("Invalid steps or T");
         if (steps >= 0 && T >= 0)
