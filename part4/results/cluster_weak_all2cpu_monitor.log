@@ -1,0 +1,229 @@
+========== Sat Nov 28 09:13:54 PM UTC 2026 ==========
+=== Matheos ===
+ 21:13:54 up 31 min,  4 users,  load average: 0.16, 1.15, 1.41
+=== heat-mark ===
+mark
+ 21:13:55 up 51 min,  3 users,  load average: 0.05, 1.01, 1.58
+=== heat-maroun ===
+Maroun
+ 21:13:56 up 27 min,  3 users,  load average: 0.33, 3.19, 3.00
+=== Completed weak scaling measurements ===
+2
+========== Sat Nov 28 09:14:27 PM UTC 2026 ==========
+=== Matheos ===
+ 21:14:27 up 32 min,  4 users,  load average: 0.17, 1.04, 1.36
+=== heat-mark ===
+mark
+ 21:14:28 up 52 min,  3 users,  load average: 0.03, 0.90, 1.52
+=== heat-maroun ===
+Maroun
+ 21:14:29 up 27 min,  4 users,  load average: 0.18, 2.84, 2.89
+=== Completed weak scaling measurements ===
+5
+========== Sat Nov 28 09:14:59 PM UTC 2026 ==========
+=== Matheos ===
+ 21:14:59 up 32 min,  4 users,  load average: 0.37, 1.00, 1.34
+=== heat-mark ===
+mark
+ 21:15:00 up 52 min,  3 users,  load average: 0.47, 0.91, 1.50
+=== heat-maroun ===
+Maroun
+ 21:15:02 up 28 min,  3 users,  load average: 0.11, 2.57, 2.79
+=== Completed weak scaling measurements ===
+8
+========== Sat Nov 28 09:15:32 PM UTC 2026 ==========
+=== Matheos ===
+ 21:15:32 up 33 min,  4 users,  load average: 0.39, 0.94, 1.31
+=== heat-mark ===
+mark
+ 21:15:33 up 53 min,  4 users,  load average: 0.52, 0.87, 1.47
+=== heat-maroun ===
+Maroun
+ 21:15:34 up 28 min,  4 users,  load average: 0.06, 2.28, 2.69
+=== Completed weak scaling measurements ===
+10
+========== Sat Nov 28 09:16:04 PM UTC 2026 ==========
+=== Matheos ===
+ 21:16:04 up 33 min,  4 users,  load average: 0.68, 0.95, 1.29
+=== heat-mark ===
+mark
+ 21:16:06 up 54 min,  4 users,  load average: 0.43, 0.82, 1.43
+=== heat-maroun ===
+Maroun
+ 21:16:07 up 29 min,  4 users,  load average: 0.25, 2.11, 2.62
+=== Completed weak scaling measurements ===
+12
+========== Sat Nov 28 09:16:37 PM UTC 2026 ==========
+=== Matheos ===
+ 21:16:37 up 34 min,  4 users,  load average: 1.20, 1.04, 1.31
+=== heat-mark ===
+mark
+ 21:16:39 up 54 min,  4 users,  load average: 0.57, 0.81, 1.40
+=== heat-maroun ===
+Maroun
+ 21:16:41 up 29 min,  4 users,  load average: 0.24, 1.91, 2.53
+=== Completed weak scaling measurements ===
+13
+========== Sat Nov 28 09:17:11 PM UTC 2026 ==========
+=== Matheos ===
+ 21:17:11 up 34 min,  4 users,  load average: 1.99, 1.24, 1.37
+=== heat-mark ===
+mark
+ 21:17:13 up 55 min,  4 users,  load average: 0.76, 0.83, 1.39
+=== heat-maroun ===
+NOT RESPONDING
+=== Completed weak scaling measurements ===
+13
+========== Sat Nov 28 09:17:54 PM UTC 2026 ==========
+=== Matheos ===
+ 21:17:54 up 35 min,  4 users,  load average: 2.52, 1.49, 1.45
+=== heat-mark ===
+mark
+ 21:17:57 up 55 min,  4 users,  load average: 0.89, 0.86, 1.36
+=== heat-maroun ===
+NOT RESPONDING
+=== Completed weak scaling measurements ===
+13
+========== Sat Nov 28 09:18:37 PM UTC 2026 ==========
+=== Matheos ===
+ 21:18:37 up 36 min,  4 users,  load average: 3.00, 1.75, 1.54
+=== heat-mark ===
+mark
+ 21:18:39 up 56 min,  4 users,  load average: 0.89, 0.86, 1.34
+=== heat-maroun ===
+Maroun
+ 21:18:42 up 31 min,  4 users,  load average: 5.23, 3.25, 2.95
+=== Completed weak scaling measurements ===
+13
+========== Sat Nov 28 09:19:12 PM UTC 2026 ==========
+=== Matheos ===
+ 21:19:12 up 36 min,  4 users,  load average: 2.38, 1.73, 1.54
+=== heat-mark ===
+mark
+ 21:19:13 up 57 min,  3 users,  load average: 0.81, 0.84, 1.32
+=== heat-maroun ===
+Maroun
+ 21:19:15 up 32 min,  4 users,  load average: 3.65, 3.12, 2.92
+=== Completed weak scaling measurements ===
+15
+========== Sat Nov 28 09:19:45 PM UTC 2026 ==========
+=== Matheos ===
+ 21:19:45 up 37 min,  4 users,  load average: 2.87, 1.93, 1.62
+=== heat-mark ===
+mark
+ 21:19:47 up 57 min,  4 users,  load average: 0.89, 0.86, 1.30
+=== heat-maroun ===
+Maroun
+ 21:19:48 up 32 min,  3 users,  load average: 2.72, 2.95, 2.87
+=== Completed weak scaling measurements ===
+16
+========== Sat Nov 28 09:20:19 PM UTC 2026 ==========
+=== Matheos ===
+ 21:20:19 up 37 min,  4 users,  load average: 2.55, 1.94, 1.63
+=== heat-mark ===
+mark
+ 21:20:20 up 58 min,  3 users,  load average: 0.74, 0.83, 1.28
+=== heat-maroun ===
+Maroun
+ 21:20:21 up 33 min,  3 users,  load average: 1.86, 2.71, 2.79
+=== Completed weak scaling measurements ===
+17
+========== Sat Nov 28 09:20:51 PM UTC 2026 ==========
+=== Matheos ===
+ 21:20:51 up 38 min,  4 users,  load average: 2.38, 1.95, 1.65
+=== heat-mark ===
+mark
+ 21:20:53 up 58 min,  4 users,  load average: 0.81, 0.83, 1.26
+=== heat-maroun ===
+Maroun
+ 21:20:54 up 34 min,  4 users,  load average: 1.37, 2.49, 2.72
+=== Completed weak scaling measurements ===
+17
+========== Sat Nov 28 09:21:25 PM UTC 2026 ==========
+=== Matheos ===
+ 21:21:25 up 39 min,  4 users,  load average: 2.28, 1.97, 1.67
+=== heat-mark ===
+mark
+ 21:21:28 up 59 min,  4 users,  load average: 0.97, 0.88, 1.26
+=== heat-maroun ===
+Maroun
+ 21:21:30 up 34 min,  4 users,  load average: 0.81, 2.23, 2.62
+=== Completed weak scaling measurements ===
+17
+========== Sat Nov 28 09:22:00 PM UTC 2026 ==========
+=== Matheos ===
+ 21:22:00 up 39 min,  4 users,  load average: 1.89, 1.90, 1.65
+=== heat-mark ===
+mark
+ 21:22:02 up 59 min,  4 users,  load average: 1.22, 0.95, 1.27
+=== heat-maroun ===
+Maroun
+ 21:22:04 up 35 min,  4 users,  load average: 2.58, 2.48, 2.69
+=== Completed weak scaling measurements ===
+18
+========== Sat Nov 28 09:22:34 PM UTC 2026 ==========
+=== Matheos ===
+ 21:22:34 up 40 min,  4 users,  load average: 1.97, 1.91, 1.66
+=== heat-mark ===
+mark
+ 21:22:35 up  1:00,  4 users,  load average: 1.64, 1.07, 1.30
+=== heat-maroun ===
+Maroun
+ 21:22:37 up 35 min,  4 users,  load average: 3.13, 2.60, 2.72
+=== Completed weak scaling measurements ===
+19
+========== Sat Nov 28 09:23:07 PM UTC 2026 ==========
+=== Matheos ===
+ 21:23:07 up 40 min,  4 users,  load average: 1.64, 1.83, 1.64
+=== heat-mark ===
+mark
+ 21:23:09 up  1:01,  4 users,  load average: 2.11, 1.22, 1.34
+=== heat-maroun ===
+Maroun
+ 21:23:16 up 36 min,  4 users,  load average: 3.30, 2.70, 2.75
+=== Completed weak scaling measurements ===
+20
+========== Sat Nov 28 09:23:46 PM UTC 2026 ==========
+=== Matheos ===
+ 21:23:46 up 41 min,  4 users,  load average: 1.55, 1.79, 1.64
+=== heat-mark ===
+mark
+ 21:23:47 up  1:01,  4 users,  load average: 2.10, 1.32, 1.37
+=== heat-maroun ===
+Maroun
+ 21:23:49 up 36 min,  4 users,  load average: 3.71, 2.86, 2.80
+=== Completed weak scaling measurements ===
+21
+========== Sat Nov 28 09:24:19 PM UTC 2026 ==========
+=== Matheos ===
+ 21:24:19 up 41 min,  4 users,  load average: 2.06, 1.90, 1.68
+=== heat-mark ===
+mark
+ 21:24:21 up  1:02,  4 users,  load average: 1.90, 1.36, 1.38
+=== heat-maroun ===
+Maroun
+ 21:24:22 up 37 min,  4 users,  load average: 4.01, 3.03, 2.86
+=== Completed weak scaling measurements ===
+22
+========== Sat Nov 28 09:24:52 PM UTC 2026 ==========
+=== Matheos ===
+ 21:24:52 up 42 min,  4 users,  load average: 1.83, 1.87, 1.68
+=== heat-mark ===
+mark
+ 21:24:54 up  1:02,  4 users,  load average: 1.38, 1.28, 1.35
+=== heat-maroun ===
+Maroun
+ 21:24:56 up 38 min,  4 users,  load average: 2.71, 2.83, 2.80
+=== Completed weak scaling measurements ===
+23
+========== Sat Nov 28 09:25:26 PM UTC 2026 ==========
+=== Matheos ===
+ 21:25:26 up 43 min,  4 users,  load average: 2.14, 1.95, 1.72
+=== heat-mark ===
+mark
+ 21:25:28 up  1:03,  3 users,  load average: 1.50, 1.33, 1.37
+=== heat-maroun ===
+Maroun
+ 21:25:29 up 38 min,  3 users,  load average: 5.08, 3.53, 3.04
+=== Completed weak scaling measurements ===
+24

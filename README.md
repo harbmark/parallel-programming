@@ -455,7 +455,7 @@ C program `hello.c` (archived in `old/part0/first_hello_check/`), built on each 
       mpic++ -std=c++17 -O3 -Wall -Wextra part0/benchmarks/pingpong.cpp -o part0/benchmarks/pingpong
 
 - Binary SHA-256 `afbb44f1d4f107388e77f33f2118cca9d197431a2fb6ed790434d02223febd5e`, identical on all three VMs.
-- Run: `part0/run_pingpong.sh <configuration>` with one of `local_matheos`, `local_mark`, `local_maroun`, `matheos_mark`, `matheos_maroun`, `mark_maroun`. The script refuses to overwrite an existing CSV, asks for the network conditions (Wi-Fi or wired, plugged in, others idle) and logs `tailscale status` and `tailscale ping` before, during (every 30 s) and after the run. The exact `mpirun` command of each run is in the header of its CSV.
+- Run: `part0/run_pingpong.sh <configuration>` with one of `local_matheos`, `local_mark`, `local_maroun`, `matheos_mark`, `matheos_maroun`, `mark_maroun`. The script refuses to overwrite an existing CSV, asks for the network conditions (Wi-Fi or wired, plugged in, others idle) and logs `tailscale status` and `tailscale ping` before and after the run, with additional status snapshots every 30 s during cross-VM runs. The exact `mpirun` command of each run is in the header of its CSV.
 - Each measurement was made while the other pairs were idle; no two measurements overlapped.
 
 ### Results
@@ -469,9 +469,9 @@ One-way time model `t(m) = ts + m * tw` (`m` in bytes), fitted per configuration
 | same VM, mark (TCP) | 3.3 us | 6146 MB/s | local |
 | same VM, mark (shared memory) | 0.25 us | 9497 MB/s | local |
 | same VM, maroun (TCP) | 55.5 us | 667 MB/s | local |
-| matheos - mark | 51.8 ms | 0.83 MB/s | direct |
-| matheos - maroun | 34.1 ms | 0.56 MB/s | direct |
-| mark - maroun | 49.9 ms | 0.43 MB/s | direct |
+| matheos - mark | 51.8 ms | 0.83 MB/s | Direct with DERP fallback |
+| matheos - maroun | 34.1 ms | 0.56 MB/s | Direct observed |
+| mark - maroun | 49.9 ms | 0.43 MB/s | Direct with DERP fallback |
 
 Evidence for the path: `part0/results/network_conditions_*.log` (one log per
 person). `tailscale status` snapshots during the runs show a direct path in 85
@@ -513,3 +513,95 @@ relative difference below 1e-9). `all_communication_plots.png` is a new figure.
 
 Before final submission, the AI usage logs (`llm_log/`) and the report
 materials must be completed.
+
+## Part 4 — Performance evaluation
+
+### Experimental coverage
+
+The completed reduced experimental plan includes:
+
+- Serial baselines on all three VMs: 15 experimental cells.
+- Single-VM strong scaling: 54 experimental cells.
+- Distributed strong scaling: 42 experimental cells.
+- Distributed weak scaling: 8 experimental cells.
+- 150 distributed measurements, including four flagged runs.
+- Analytical performance predictions and 16 figures in PNG and PDF.
+
+### Official distributed datasets
+
+The distributed analysis uses only:
+
+- part4/results/crossvm_strong_steps50_safe.csv
+- part4/results/crossvm_strong_steps50_safe_all2cpu.csv
+- part4/results/crossvm_weak_steps50_safe_all2cpu.csv
+
+Pilot runs, checkpoint files, interrupted experiments and earlier
+500-step measurements are retained as historical evidence but are
+not combined with the official distributed datasets.
+
+### Reproduce the analysis
+
+From the repository root:
+
+    python3 part4/scripts/baseline_table.py
+    python3 part4/scripts/analyze_scaling.py
+    python3 part4/scripts/analyze_crossvm.py
+    python3 part4/scripts/performance_model.py
+    python3 part4/scripts/plot_performance.py
+    python3 part4/scripts/plot_model.py
+
+The analysis uses the preserved network parameter snapshot in
+part4/inputs/network_summary.csv.
+
+See:
+
+- part4/FINDINGS.md
+- part4/MODEL_METHODOLOGY.md
+- part4/plots/
+
+### Experimental limitations
+
+The original distributed scaling plan was reduced because of
+repeated VM freezes and guest kernel scheduling stalls.
+
+- Distributed experiments use 50 timesteps rather than 500.
+- Distributed process counts are limited to P=1,2,4,6.
+- P=8 and P=12 were excluded from the final experimental
+  plan because the reconfigured cluster provides only six
+  vCPUs in total. Oversubscription was deliberately avoided
+  to preserve stability and meaningful performance measurements.
+- docs/hosts_safe limits each VM to two MPI ranks.
+- Most strong scaling measurements used four allocated vCPUs
+  per VM, with at most two MPI ranks per VM.
+- The remaining P=6, N=8192 strong scaling measurements and
+  all weak scaling measurements used two vCPUs per VM.
+- Four strong scaling cells have unmatched hardware-configuration
+  baselines; their speedups are provisional.
+- Flagged measurements remain in the raw datasets.
+- Network parameters were measured in a separate session.
+- Virtualization stalls were observed, but their root cause
+  was not conclusively established.
+
+No distributed speedup crossover was observed within the tested
+grid sizes and network conditions.
+
+The MPI solver implementations were not modified during this
+integration.
+
+### Part 0 integration note
+
+The NumPy-based analysis includes the six original TCP
+configurations and the additional Mark shared-memory configuration.
+
+Regenerate all seven configurations with:
+
+    python3 part0/analyze_pingpong.py --extra local_mark_shm
+
+The Matheos-Mark and Mark-Maroun connections exhibited temporary
+DERP fallback. Matheos-Maroun was observed using direct routing.
+
+The shared-memory MPI benchmark is not a CPU-to-RAM memory
+bandwidth benchmark.
+
+See part0/METHODOLOGY.md for the original six-configuration
+measurement methodology.

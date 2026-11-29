@@ -1,0 +1,5 @@
+set,placement,decomp,N,P,repeat,t_total_s,t_comp_s,t_comm_s,path_mark,path_maroun,vcpu_config,source,stall_ratio,reason
+strong,node,strips,2048,6,1,140.732133547,0.0606118679999,140.690947932,direct,direct,4/4/4,crossvm_strong_steps50_safe.csv,20.17984251890365,runtime_above_10x_other_median
+strong,node,strips,8192,4,1,510.720686543,2.897463487,509.849790739,direct,direct,4/4/4,crossvm_strong_steps50_safe.csv,21.157980451336766,runtime_above_10x_other_median
+strong,slot,strips,512,6,3,142.286848137,0.01398183,142.284584415,direct,direct,4/4/4,crossvm_strong_steps50_safe.csv,27.185341514201113,runtime_above_10x_other_median
+weak,node,strips,2048,4,2,150.707452641,0.153230642,150.602561762,direct,direct,2/2/2,crossvm_weak_steps50_safe_all2cpu.csv,16.253033139554965,runtime_above_10x_other_median

@@ -1,0 +1,6 @@
+decomp=strips P=2 case=1 N=512 steps=50 r=0.2 T=3.81469726562e-05 t_total=4.49311497 t_comp=0.01997562 t_comm=4.483480569
+decomp=strips P=2 case=1 N=512 steps=50 r=0.2 T=3.81469726562e-05 t_total=4.701242388 t_comp=0.011201012 t_comm=4.689930613
+decomp=strips P=2 case=1 N=512 steps=50 r=0.2 T=3.81469726562e-05 t_total=4.426718366 t_comp=0.019316041 t_comm=4.407344375
+decomp=strips P=4 case=1 N=512 steps=50 r=0.2 T=3.81469726562e-05 t_total=14.993444435 t_comp=0.021003835 t_comm=14.9857507
+decomp=strips P=4 case=1 N=512 steps=50 r=0.2 T=3.81469726562e-05 t_total=13.133535406 t_comp=0.016293965 t_comm=13.12750499
+decomp=strips P=4 case=1 N=512 steps=50 r=0.2 T=3.81469726562e-05 t_total=14.905884801 t_comp=0.019452108 t_comm=14.897817996

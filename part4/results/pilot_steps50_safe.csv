@@ -1,0 +1,9 @@
+set,placement,decomp,N,P,repeat,t_total_s,t_comp_s,t_comm_s,path_mark,path_maroun
+# session date=2026-11-28T17:55:28Z set=strong steps=50 r=0.2 network=Mobile data via Wi-Fi hotspot plist=2 maps=node reps=3 mca=tcp,self
+strong,node,strips,512,2,1,4.49311497,0.01997562,4.483480569,direct,direct
+strong,node,strips,512,2,2,4.701242388,0.011201012,4.689930613,direct,direct
+strong,node,strips,512,2,3,4.426718366,0.019316041,4.407344375,direct,direct
+# session date=2026-11-28T17:57:26Z set=strong steps=50 r=0.2 network=Mobile data via Wi-Fi hotspot plist=4 maps=node reps=3 mca=tcp,self
+strong,node,strips,512,4,1,14.993444435,0.021003835,14.9857507,direct,direct
+strong,node,strips,512,4,2,13.133535406,0.016293965,13.12750499,direct,direct
+strong,node,strips,512,4,3,14.905884801,0.019452108,14.897817996,direct,direct

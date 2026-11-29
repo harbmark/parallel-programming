@@ -1,0 +1,2 @@
+set,placement,decomp,N,P,repeat,t_total_s,t_comp_s,t_comm_s,path_mark,path_maroun
+# session date=2026-11-28T20:28:44Z set=strong steps=50 r=0.2 network=Mobile data via Wi-Fi hotspot; vCPUs Matheos=4 Mark=2 Maroun=4 plist=6 maps=node slot reps=3 mca=tcp,self

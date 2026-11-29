@@ -1,0 +1,14 @@
+set,placement,decomp,N,P,repeat,t_total_s,t_comp_s,t_comm_s,path_mark,path_maroun
+# session date=2026-11-28T20:51:41Z set=strong steps=50 r=0.2 network=Mobile data via Wi-Fi hotspot; vCPUs Matheos=2 Mark=2 Maroun=2 plist=6 maps=node slot reps=3 mca=tcp,self
+strong,node,blocks,8192,6,1,390.436651696,1.608729423,389.680561804,direct,direct
+strong,node,blocks,8192,6,2,59.704864573,1.554654914,58.980292712,direct,direct
+strong,node,blocks,8192,6,3,51.218064981,1.560006593,50.648818875,direct,direct
+strong,node,strips,8192,6,1,126.683662705,1.3667114,125.949986625,direct,direct
+strong,node,strips,8192,6,2,62.00518122,1.69667011,61.132195728,direct,direct
+strong,node,strips,8192,6,3,50.412399315,1.560195403,49.572741165,direct,direct
+strong,slot,blocks,8192,6,1,12.882196615,2.185589732,12.087027542,direct,direct
+strong,slot,blocks,8192,6,2,12.251868875,2.179761178,11.533368373,direct,direct
+strong,slot,blocks,8192,6,3,72.396284487,2.187228927,71.645548589,direct,direct
+strong,slot,strips,8192,6,1,43.290820846,3.132823799,42.716617419,direct,direct
+strong,slot,strips,8192,6,2,31.257699379,1.779233505,30.490497678,direct,direct
+strong,slot,strips,8192,6,3,81.469750236,1.766582385,80.626984843,direct,direct

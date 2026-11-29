@@ -1,0 +1,24 @@
+decomp=strips P=1 case=1 N=1024 steps=50 r=0.2 T=9.53674316406e-06 t_total=0.070206634 t_comp=0.070171881 t_comm=2.1842e-05
+decomp=strips P=1 case=1 N=1024 steps=50 r=0.2 T=9.53674316406e-06 t_total=0.047435754 t_comp=0.047411225 t_comm=1.4196e-05
+decomp=strips P=1 case=1 N=1024 steps=50 r=0.2 T=9.53674316406e-06 t_total=0.089516041 t_comp=0.089473318 t_comm=2.6834e-05
+decomp=blocks P=1 Px=1 Py=1 case=1 N=1024 steps=50 r=0.2 T=9.53674316406e-06 t_total=0.027734743 t_comp=0.027712742 t_comm=1.2424e-05
+decomp=blocks P=1 Px=1 Py=1 case=1 N=1024 steps=50 r=0.2 T=9.53674316406e-06 t_total=0.027155105 t_comp=0.027136274 t_comm=1.1887e-05
+decomp=blocks P=1 Px=1 Py=1 case=1 N=1024 steps=50 r=0.2 T=9.53674316406e-06 t_total=0.059082806 t_comp=0.059043043 t_comm=2.5876e-05
+decomp=strips P=2 case=1 N=1448 steps=50 r=0.2 T=4.76939043375e-06 t_total=5.777750569 t_comp=0.136121437 t_comm=5.660646737
+decomp=strips P=2 case=1 N=1448 steps=50 r=0.2 T=4.76939043375e-06 t_total=6.36552086 t_comp=0.153880827 t_comm=6.260604284
+decomp=strips P=2 case=1 N=1448 steps=50 r=0.2 T=4.76939043375e-06 t_total=7.094437851 t_comp=0.148167513 t_comm=7.011153391
+decomp=blocks P=2 Px=1 Py=2 case=1 N=1448 steps=50 r=0.2 T=4.76939043375e-06 t_total=5.058192185 t_comp=0.146591819 t_comm=4.981585087
+decomp=blocks P=2 Px=1 Py=2 case=1 N=1448 steps=50 r=0.2 T=4.76939043375e-06 t_total=5.695717326 t_comp=0.148848144 t_comm=5.621445152
+decomp=blocks P=2 Px=1 Py=2 case=1 N=1448 steps=50 r=0.2 T=4.76939043375e-06 t_total=5.209646879 t_comp=0.158894677 t_comm=5.131803526
+decomp=strips P=4 case=1 N=2048 steps=50 r=0.2 T=2.38418579102e-06 t_total=6.711927849 t_comp=0.248733217 t_comm=6.55549386
+decomp=strips P=4 case=1 N=2048 steps=50 r=0.2 T=2.38418579102e-06 t_total=150.707452641 t_comp=0.153230642 t_comm=150.602561762
+decomp=strips P=4 case=1 N=2048 steps=50 r=0.2 T=2.38418579102e-06 t_total=11.833220167 t_comp=0.268990484 t_comm=11.702533338
+decomp=blocks P=4 Px=2 Py=2 case=1 N=2048 steps=50 r=0.2 T=2.38418579102e-06 t_total=31.364790361 t_comp=0.159852337 t_comm=31.217876473
+decomp=blocks P=4 Px=2 Py=2 case=1 N=2048 steps=50 r=0.2 T=2.38418579102e-06 t_total=22.785579781 t_comp=0.172442446 t_comm=22.613090104
+decomp=blocks P=4 Px=2 Py=2 case=1 N=2048 steps=50 r=0.2 T=2.38418579102e-06 t_total=60.907795772 t_comp=0.15150987 t_comm=60.758175359
+decomp=strips P=6 case=1 N=2508 steps=50 r=0.2 T=1.58980894312e-06 t_total=25.082928362 t_comp=0.205759335 t_comm=24.934052567
+decomp=strips P=6 case=1 N=2508 steps=50 r=0.2 T=1.58980894312e-06 t_total=27.976563907 t_comp=0.197347909 t_comm=27.854770522
+decomp=strips P=6 case=1 N=2508 steps=50 r=0.2 T=1.58980894312e-06 t_total=31.180578814 t_comp=0.247553302 t_comm=31.07090593
+decomp=blocks P=6 Px=2 Py=3 case=1 N=2508 steps=50 r=0.2 T=1.58980894312e-06 t_total=43.196644121 t_comp=0.205948112 t_comm=43.056502438
+decomp=blocks P=6 Px=2 Py=3 case=1 N=2508 steps=50 r=0.2 T=1.58980894312e-06 t_total=12.802978842 t_comp=0.172553402 t_comm=12.664449274
+decomp=blocks P=6 Px=2 Py=3 case=1 N=2508 steps=50 r=0.2 T=1.58980894312e-06 t_total=33.608645708 t_comp=0.176521267 t_comm=33.46278198

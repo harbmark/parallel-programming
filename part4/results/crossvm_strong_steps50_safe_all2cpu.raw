@@ -1,0 +1,12 @@
+decomp=blocks P=6 Px=2 Py=3 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=390.436651696 t_comp=1.608729423 t_comm=389.680561804
+decomp=blocks P=6 Px=2 Py=3 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=59.704864573 t_comp=1.554654914 t_comm=58.980292712
+decomp=blocks P=6 Px=2 Py=3 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=51.218064981 t_comp=1.560006593 t_comm=50.648818875
+decomp=strips P=6 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=126.683662705 t_comp=1.3667114 t_comm=125.949986625
+decomp=strips P=6 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=62.00518122 t_comp=1.69667011 t_comm=61.132195728
+decomp=strips P=6 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=50.412399315 t_comp=1.560195403 t_comm=49.572741165
+decomp=blocks P=6 Px=2 Py=3 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=12.882196615 t_comp=2.185589732 t_comm=12.087027542
+decomp=blocks P=6 Px=2 Py=3 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=12.251868875 t_comp=2.179761178 t_comm=11.533368373
+decomp=blocks P=6 Px=2 Py=3 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=72.396284487 t_comp=2.187228927 t_comm=71.645548589
+decomp=strips P=6 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=43.290820846 t_comp=3.132823799 t_comm=42.716617419
+decomp=strips P=6 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=31.257699379 t_comp=1.779233505 t_comm=30.490497678
+decomp=strips P=6 case=1 N=8192 steps=50 r=0.2 T=1.49011611938e-07 t_total=81.469750236 t_comp=1.766582385 t_comm=80.626984843

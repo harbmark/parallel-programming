@@ -31,9 +31,9 @@ CONFIGS = ["local_matheos", "local_mark", "local_maroun",
 # Routing label per configuration. Edit here if the evidence in network_conditions*.log changes.
 ROUTING = {
     "local_matheos": "local", "local_mark": "local", "local_maroun": "local",
-    "matheos_mark": "direct",
-    "matheos_maroun": "direct",
-    "mark_maroun": "direct",
+    "matheos_mark": "direct_with_derp_fallback",
+    "matheos_maroun": "direct_observed",
+    "mark_maroun": "direct_with_derp_fallback",
 }
 
 HALO_SIZES = (4104, 16392, 65544)          # 8 * (N + 1) for N = 512, 2048, 8192
@@ -58,6 +58,12 @@ def read_pingpong(path):
     assert set(d["repeat"].astype(int).tolist()) == {1, 2, 3, 4, 5}, f"{path}: repeats are not 1..5"
     assert np.allclose(d["roundtrip_us"], 2 * d["latency_us"], rtol=0, atol=1e-5), f"{path}: roundtrip != 2*latency"
     assert np.all(d["iterations"][sizes >= 8 * MIB] == 1), f"{path}: iterations != 1 for sizes >= 8 MiB"
+
+    for size in EXPECTED_SIZES:
+        repeats = sorted(d["repeat"][sizes == size].tolist())
+        assert repeats == [1, 2, 3, 4, 5], (
+            f"{path}: incorrect repeats for {size} bytes"
+        )
     d["bytes"] = sizes
     return d
 

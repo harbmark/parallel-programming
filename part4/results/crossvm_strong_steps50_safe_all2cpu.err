@@ -1,0 +1,2 @@
+[matheos:01700] plm:rsh: Warning: setpgid(1704,1704) failed in parent with errno=Permission denied(13)
+[matheos:01764] plm:rsh: Warning: setpgid(1767,1767) failed in parent with errno=Permission denied(13)

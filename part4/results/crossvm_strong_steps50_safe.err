@@ -1,0 +1,60 @@
+[matheos:02275] plm:rsh: Warning: setpgid(2279,2279) failed in parent with errno=Permission denied(13)
+[matheos:04226] plm:rsh: Warning: setpgid(4230,4230) failed in parent with errno=Permission denied(13)
+--------------------------------------------------------------------------
+ORTE has lost communication with a remote daemon.
+
+  HNP daemon   : [[51173,0],0] on node matheos
+  Remote daemon: [[51173,0],1] on node heat-mark
+
+This is usually due to either a failure of the TCP network
+connection to the node, or possibly an internal failure of
+the daemon itself. We cannot recover from this failure, and
+therefore will terminate the job.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+An MPI communication peer process has unexpectedly disconnected.  This
+usually indicates a failure in the peer process (e.g., a crash or
+otherwise exiting without calling MPI_FINALIZE first).
+
+Although this local MPI process will likely now behave unpredictably
+(it may even hang or crash), the root cause of this problem is the
+failure of the peer -- that is what you need to investigate.  For
+example, there may be a core file that you can examine.  More
+generally: such peer hangups are frequently caused by application bugs
+or other external events.
+
+  Local host: mark
+  Local PID:  1868
+  Peer host:  (null)
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+ORTE has lost communication with a remote daemon.
+
+  HNP daemon   : [[52642,0],0] on node matheos
+  Remote daemon: [[52642,0],1] on node heat-mark
+
+This is usually due to either a failure of the TCP network
+connection to the node, or possibly an internal failure of
+the daemon itself. We cannot recover from this failure, and
+therefore will terminate the job.
+--------------------------------------------------------------------------
+mpirun: abort is already in progress...hit ctrl-c again to forcibly terminate
+
+mpirun: Forwarding signal 18 to job
+[matheos:07808] *** Process received signal ***
+[matheos:07808] Signal: Segmentation fault (11)
+[matheos:07808] Signal code: Address not mapped (1)
+[matheos:07808] Failing at address: (nil)
+[matheos:07808] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x71f56b445330]
+[matheos:07808] [ 1] /lib/x86_64-linux-gnu/libpmix.so.2(PMIx_Finalize+0x5b5)[0x71f568857745]
+[matheos:07808] [ 2] /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_pmix_ext3x.so(ext3x_client_finalize+0x38a)[0x71f568b75d4a]
+[matheos:07808] [ 3] /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_ess_hnp.so(+0x5574)[0x71f56b23a574]
+[matheos:07808] [ 4] /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_ess_hnp.so(+0x5618)[0x71f56b23a618]
+[matheos:07808] [ 5] /lib/x86_64-linux-gnu/libevent_core-2.1.so.7(+0x1f280)[0x71f56b678280]
+[matheos:07808] [ 6] /lib/x86_64-linux-gnu/libevent_core-2.1.so.7(event_base_loop+0x4af)[0x71f56b679f8f]
+[matheos:07808] [ 7] mpirun(+0x12f4)[0x5de501ea02f4]
+[matheos:07808] [ 8] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x71f56b42a1ca]
+[matheos:07808] [ 9] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x71f56b42a28b]
+[matheos:07808] [10] mpirun(+0x1415)[0x5de501ea0415]
+[matheos:07808] *** End of error message ***
+timeout: the monitored command dumped core
