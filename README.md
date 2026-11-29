@@ -425,6 +425,17 @@ Part 4.
 
 ## Part 0: Network benchmarks
 
+### Memory bandwidth (optional, for slide 1)
+
+`part0/benchmarks/membw.cpp` measures main-memory bandwidth with STREAM-style
+copy and triad kernels (3 x 256 MiB arrays, best of 10). It prints the
+bandwidth with 1 thread and with all vCPUs, and the best possible time per
+step at N = 8192, (N+1)^2 x 16 B / bandwidth. Build and run on each VM (about
+10 seconds, needs about 800 MB of free RAM):
+
+    g++ -std=c++17 -O3 -fopenmp part0/benchmarks/membw.cpp -o part0/benchmarks/membw
+    ./part0/benchmarks/membw
+
 ### Cluster
 
 | Hostfile name | Host CPU | vCPUs | RAM | OS | Open MPI |
