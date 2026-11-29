@@ -1,0 +1,15 @@
+# part0/benchmarks/membw run on mark, 2026-11-29, 2 vCPUs. Copied from the terminal output.
+# First single run:
+mark
+2
+threads=1 copy_GBs=23.62 triad_GBs=25.59 best_step_N8192_ms=45.5
+threads=2 copy_GBs=32.54 triad_GBs=37.26 best_step_N8192_ms=33.0
+# Three runs (laptop plugged in, other apps closed):
+mark
+2
+threads=1 copy_GBs=23.50 triad_GBs=27.69 best_step_N8192_ms=45.7
+threads=2 copy_GBs=33.79 triad_GBs=36.23 best_step_N8192_ms=31.8
+threads=1 copy_GBs=23.46 triad_GBs=25.41 best_step_N8192_ms=45.8
+threads=2 copy_GBs=31.94 triad_GBs=36.24 best_step_N8192_ms=33.6
+threads=1 copy_GBs=23.10 triad_GBs=28.97 best_step_N8192_ms=46.5
+threads=2 copy_GBs=33.70 triad_GBs=37.52 best_step_N8192_ms=31.9

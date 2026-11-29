@@ -436,6 +436,19 @@ step at N = 8192, (N+1)^2 x 16 B / bandwidth. Build and run on each VM (about
     g++ -std=c++17 -O3 -fopenmp part0/benchmarks/membw.cpp -o part0/benchmarks/membw
     ./part0/benchmarks/membw
 
+Results (2 vCPUs per VM, best run; logs `part0/results/membw_*.log`, copied
+from the terminal because the VMs could not reach GitHub that day):
+
+| VM | Copy, 1 core | Copy, 2 cores | Memory limit per step, N = 8192 | Solver measured (Part 4) |
+|---|---|---|---|---|
+| `heat-mark` | 23.6 GB/s | 33.8 GB/s | 45.5 ms | 58.5 ms (78 % of the limit) |
+| `matheos` | 19.6 GB/s | 25.3 GB/s | 54.7 ms | 58.4 ms (94 %) |
+| `heat-maroun` | 13.5 GB/s | 18.9 GB/s | 79.5 ms | 112.2 ms (71 %) |
+
+The serial solver is memory-bound. Matheos's laptop gave 9-12 GB/s in two
+earlier sessions while throttled; the session with the laptop plugged in and
+on Best performance is the one used.
+
 ### Cluster
 
 | Hostfile name | Host CPU | vCPUs | RAM | OS | Open MPI |

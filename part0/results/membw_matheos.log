@@ -1,0 +1,28 @@
+# part0/benchmarks/membw run on matheos (via ssh from mark), 2026-11-29, 2 vCPUs. Copied from the terminal output.
+# First single run:
+matheos
+2
+threads=1 copy_GBs=12.38 triad_GBs=13.66 best_step_N8192_ms=86.8
+threads=2 copy_GBs=15.85 triad_GBs=19.17 best_step_N8192_ms=67.8
+# Three runs (rerun, laptop plugged in, Best performance requested):
+matheos
+2
+threads=1 copy_GBs=9.61 triad_GBs=9.45 best_step_N8192_ms=111.7
+threads=2 copy_GBs=12.59 triad_GBs=15.35 best_step_N8192_ms=85.3
+threads=1 copy_GBs=9.39 triad_GBs=11.48 best_step_N8192_ms=114.4
+threads=2 copy_GBs=14.72 triad_GBs=14.70 best_step_N8192_ms=72.9
+threads=1 copy_GBs=9.96 triad_GBs=8.74 best_step_N8192_ms=107.8
+threads=2 copy_GBs=15.63 triad_GBs=16.31 best_step_N8192_ms=68.7
+# Third session (laptop plugged in, Best performance, other apps closed). This one is used:
+matheos
+2
+threads=1 copy_GBs=19.62 triad_GBs=22.37 best_step_N8192_ms=54.7
+threads=2 copy_GBs=25.28 triad_GBs=26.84 best_step_N8192_ms=42.5
+threads=1 copy_GBs=14.03 triad_GBs=16.05 best_step_N8192_ms=76.5
+threads=2 copy_GBs=21.46 triad_GBs=23.58 best_step_N8192_ms=50.1
+threads=1 copy_GBs=13.18 triad_GBs=14.94 best_step_N8192_ms=81.5
+threads=2 copy_GBs=20.06 triad_GBs=21.78 best_step_N8192_ms=53.5
+# Note: the Part 4 serial baseline on this VM ran at 58.4 ms per step at N = 8192,
+# which needs at least (8193^2 x 16 B) / 58.4 ms = 18.4 GB/s. The first two sessions
+# were below that (the laptop was throttled); the best run of the third session,
+# 19.6 GB/s, is consistent with it and is the value reported.

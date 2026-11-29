@@ -1,0 +1,9 @@
+# part0/benchmarks/membw run on Maroun (via ssh from mark), 2026-11-29, 2 vCPUs. Copied from the terminal output.
+Maroun
+2
+threads=1 copy_GBs=12.55 triad_GBs=16.78 best_step_N8192_ms=85.6
+threads=2 copy_GBs=18.58 triad_GBs=21.90 best_step_N8192_ms=57.8
+threads=1 copy_GBs=12.48 triad_GBs=17.15 best_step_N8192_ms=86.1
+threads=2 copy_GBs=18.86 triad_GBs=21.44 best_step_N8192_ms=56.9
+threads=1 copy_GBs=13.51 triad_GBs=15.27 best_step_N8192_ms=79.5
+threads=2 copy_GBs=18.60 triad_GBs=20.78 best_step_N8192_ms=57.7
