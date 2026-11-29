@@ -104,7 +104,9 @@ These are theoretical results, not measurements.
 
 ## Limitations
 
-- P=8 and P=12 experiments were not completed.
+- P=8 and P=12 experiments were not timed: with 2 vCPUs per VM (6 in
+  total) they would exceed one process per vCPU. P=8 is covered by the
+  model only (current_model_s in low_latency_predictions.csv).
 - VM kernel stalls caused substantial variability.
 - The precise cause of the stalls remains unconfirmed.
 - Four strong scaling cells have unmatched baselines.

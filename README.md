@@ -571,7 +571,12 @@ repeated VM freezes and guest kernel scheduling stalls.
 - The cluster used for the study has 6 slots (`docs/hosts_safe`: two MPI
   ranks per VM), so P=6 is the full cluster. P=8 and P=12 belonged to
   the original 12-slot plan (`docs/hosts`, four slots per VM) and were
-  not run. Oversubscription was avoided.
+  not timed: with 2 vCPUs per VM they would break the rule of no more
+  processes than vCPUs. Oversubscription was avoided. P=8 was run across
+  the three VMs for correctness only (Part 3, 4x2 grid, 18/18). The Part 3
+  strips-or-blocks question at P=8 is answered with the Part 4 model
+  instead (`part4/results/low_latency_predictions.csv`, `current_model_s`):
+  strips faster with node placement, blocks faster with slot placement.
 - docs/hosts_safe limits each VM to two MPI ranks.
 - Most strong scaling measurements used four allocated vCPUs
   per VM, with at most two MPI ranks per VM.
