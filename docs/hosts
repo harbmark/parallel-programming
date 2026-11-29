@@ -1,3 +1,4 @@
+# Original hostfile: 4 slots per VM (12 in total). Not used for the final Part 4 study; see hosts_safe.
 # Original hostfile: 4 slots per VM (VMs had 4 vCPUs), 12 slots in total.
 # Used for the cross-VM tests of Parts 2-3 and the first Part 4 attempts (500 steps).
 # Not used for the final Part 4 study: see docs/hosts_safe.

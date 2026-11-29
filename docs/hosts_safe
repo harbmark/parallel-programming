@@ -1,3 +1,4 @@
+# Hostfile of the final Part 4 study: 2 MPI ranks per VM (6 in total).
 # Hostfile of the final Part 4 study: 2 MPI ranks per VM, 6 slots in total (P up to 6).
 # Introduced after repeated VM freezes; VMs later reduced to 2 vCPUs (see docs/cluster_specs.md).
 matheos slots=2 max_slots=2

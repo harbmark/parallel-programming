@@ -608,7 +608,7 @@ measurement methodology.
 
 ## Part 5 (GPU)
 
-Part 5 was not attempted because one team member (Maroun) has no GPU.
+Part 5 was not attempted. The nodes are VirtualBox VMs, which cannot use the host GPU, so it would have needed native Ubuntu or WSL2 nodes on the two NVIDIA laptops (Mark, Matheos), with Maroun's laptop as a CPU-only node. There was no time left after the Part 4 stalls.
 
 ## Background-notes solutions
 
