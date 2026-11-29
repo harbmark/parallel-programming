@@ -75,7 +75,7 @@ bit-for-bit comparison between serial and parallel output.
 ## Project Structure
 
 - `src/`: C++ sources (`heat_serial.cpp`, `heat_mpi_1d.cpp`, `heat_mpi_1d_debug.cpp`, `heat_mpi_2d.cpp`)
-- `docs/`: VM and cluster specifications, example hostfile (`docs/hosts`)
+- `docs/`: VM and cluster specifications, example hostfile (`docs/hosts`), `docs/vm_freeze_fix.md` (cause of the VM freezes, the Windows fix and how to undo it)
 - `docs/report/`: report material (deadlock explanation, strip decomposition figure)
 - `part0/benchmarks/`, `part0/results/`, `part0/run_pingpong.sh`, `part0/analyze_pingpong.py`: ping-pong benchmark, run script, raw measurements, analysis and fitted model
 - `part1/scripts/`, `part1/results/`, `part1/patches/`: serial experiments, convergence, stability
