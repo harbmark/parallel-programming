@@ -94,6 +94,6 @@ Core isolation details) and restart Windows. Check:
 
 | Laptop | Affected (NEM)? | Fix applied | Undone after the course |
 |---|---|---|---|
-| Mark | yes (2026-11-29) | | |
+| Mark | yes (2026-11-29). `Microsoft-Hyper-V-All` not present (empty output): skip the Hyper-V line when undoing | | |
 | Matheos | | | |
 | Maroun | | | |
