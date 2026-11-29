@@ -58,6 +58,33 @@ Select-String -Path "$env:USERPROFILE\VirtualBox VMs\<VM name>\Logs\VBox.log" -P
 
 While the fix is applied, WSL2, Docker Desktop and Windows Sandbox do not work.
 
+### If the hypervisor is still present after the restart
+
+On mark's laptop (2026-11-29) `HypervisorPresent` stayed `True` because the
+laptop maker enabled virtualization-based security (VBS) with System Guard
+Secure Launch (DeviceGuard `SecurityServicesRunning = {3, 4}`,
+`EnableVirtualizationBasedSecurity = 1`, `Scenarios\SystemGuard\Enabled = 1`).
+Credential Guard and Memory integrity were off.
+
+Before changing them, check BitLocker (`manage-bde -status C:`). If protection
+is on, have the recovery key ready (https://account.microsoft.com/devices/recoverykey)
+or suspend it for one reboot: `manage-bde -protectors -disable C: -RebootCount 1`.
+
+Administrator PowerShell:
+
+```
+reg add HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard /v EnableVirtualizationBasedSecurity /t REG_DWORD /d 0 /f
+reg add HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\SystemGuard /v Enabled /t REG_DWORD /d 0 /f
+bcdedit /set hypervisorlaunchtype off
+```
+
+Restart and check `HypervisorPresent` again. If still `True`, look in the
+BIOS/UEFI for "Secure Launch", "DRTM" or "Intel TXT". Do not change the
+`Scenarios\WindowsHello` key (it can break Windows Hello sign-in).
+
+Simpler alternative: launch the demo from a laptop that is not affected
+(check its VBox.log as above).
+
 ## Undo the fix later (after the course)
 
 Administrator PowerShell, one line at a time:
@@ -77,7 +104,15 @@ before applying the fix):
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -NoRestart
 ```
 
-Then turn **Memory integrity** back on (Windows Security, Device security,
+If VBS and Secure Launch were turned off (previous section), turn them back on:
+
+```
+reg add HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard /v EnableVirtualizationBasedSecurity /t REG_DWORD /d 1 /f
+reg add HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\SystemGuard /v Enabled /t REG_DWORD /d 1 /f
+```
+
+(and re-enable any BIOS option you changed). Then turn **Memory integrity** back on
+(only if it was on before; on mark's laptop it was already off) (Windows Security, Device security,
 Core isolation details) and restart Windows. Check:
 `(Get-CimInstance Win32_ComputerSystem).HypervisorPresent` prints `True`.
 
