@@ -11,7 +11,7 @@ Project components:
 - Part 0: MPI cluster setup and network benchmarks
 - Part 1: Serial heat solver and numerical verification
 - Part 2: MPI 1D strip decomposition (done, tested on 1 VM and on 3 VMs)
-- Part 3: MPI 2D block decomposition (pending)
+- Part 3: MPI 2D block decomposition (done, tested on 1 VM and on 3 VMs)
 - Part 4: Parallel performance analysis (pending)
 
 ## Requirements
@@ -617,8 +617,6 @@ Part 5 was not attempted. The nodes are VirtualBox VMs, which cannot use the hos
 - Maroun: presentation slides, PDF deliverables and the 2-page summary; his VM was the third cluster node.
 
 ## Live demo: heat map
-Run any case with `--out`, then plot it (any N):
-
-    mpirun --hostfile docs/hosts_safe -np 6 --mca btl tcp,self --mca btl_tcp_if_include tailscale0 \
-        ./heat_mpi_2d --case 1 --N 256 --r 0.2 --steps 2000 --out /tmp/c1.bin
-    python3 part1/scripts/plot_field.py /tmp/c1.bin
+`./demo.sh [N] [P] [strips|blocks] [T]` (defaults 64 3 blocks 0.01) runs Cases 1 and 2 across
+the VMs, checks both against the serial program with `cmp`, and plots the heat maps with
+`part1/scripts/plot_field.py`. For large N use a fixed step count, e.g. `STEPS=100 ./demo.sh 128 3`.
