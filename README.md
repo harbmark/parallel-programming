@@ -622,10 +622,3 @@ Run any case with `--out`, then plot it (any N):
     mpirun --hostfile docs/hosts_safe -np 6 --mca btl tcp,self --mca btl_tcp_if_include tailscale0 \
         ./heat_mpi_2d --case 1 --N 256 --r 0.2 --steps 2000 --out /tmp/c1.bin
     python3 part1/scripts/plot_field.py /tmp/c1.bin
-
-## Live demo: heat map
-Run any case with `--out`, then plot it (any N):
-
-    mpirun --hostfile docs/hosts_safe -np 6 --mca btl tcp,self --mca btl_tcp_if_include tailscale0 \
-        ./heat_mpi_2d --case 1 --N 256 --r 0.2 --steps 2000 --out /tmp/c1.bin
-    python3 part1/scripts/plot_field.py /tmp/c1.bin
