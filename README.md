@@ -48,6 +48,8 @@ make clean
 make
 ```
 
+`make clean` removes all four programs, including the debug build.
+
 All programs are compiled with `-O3 -ffp-contract=off`. The flag
 `-ffp-contract=off` is required: it stops the compiler from fusing
 multiply-add differently in different programs, which would break the
@@ -404,13 +406,17 @@ Results:
 Note on binaries: the 94/94 log and the three-VM log above were produced
 by the binary built before the error-message edit described in Part 2
 (message text only, no numerical code). The current binary is `42cd5a3da4f51cd3871438ca195a796a0fbe4dc84139d774762b301030b1a255`,
-built from `src/heat_mpi_2d.cpp` with SHA-256 `6511cc44bbb9644935e70bd754362ce7cfe18d779d9cecc0d7fe51d6bd7a5c66`. A rerun of the
-one-VM suite on the current binary was started but stopped by hand
-because it made no progress (the VM showed long CPU stalls in earlier
-attempts); its partial log is kept in
-`old/part3/mpi_blocks_correctness_aborted_partial_run.log` and is not a
-result (its last two lines are FAILs printed while the run was being
-stopped with Ctrl+C).
+built from `src/heat_mpi_2d.cpp` with SHA-256 `6511cc44bbb9644935e70bd754362ce7cfe18d779d9cecc0d7fe51d6bd7a5c66`.
+A first rerun of the one-VM suite on the current binary was stopped by
+hand because the VM stalled (partial log kept in
+`old/part3/mpi_blocks_correctness_aborted_partial_run.log`, not a result).
+The one-machine suites were then rerun on the final binaries on a
+separate 4-core machine with the same software (Ubuntu 24.04.5, GCC 13.3.0, Open MPI 4.1.6). The build
+there gave byte-identical binaries (same SHA-256 as above for
+`heat_mpi_2d`, and `e053a6e5ee185835e6a88b4b444c2ab923854233524d6b1ee83fa49f5856e722`
+for `heat_mpi_1d`), and both suites passed: blocks `pass=94 fail=0`
+(`part3/results/mpi_blocks_correctness_final_binary.log`) and strips
+`pass=82 fail=0` (`part2/results/mpi_strips_correctness_final_binary.log`).
 
 The 3x2 and 4x2 grids (P = 6, 8) are tested only across the three VMs,
 because one VM has 4 vCPUs. The `t_comm` and `t_total` values printed
