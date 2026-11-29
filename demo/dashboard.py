@@ -121,6 +121,7 @@ state_lock = threading.Lock()
 run_lock = threading.Lock()
 state = {"busy": False, "kind": None, "log": [], "started": 0.0, "result": None,
          "history": [], "cluster": None, "next_id": 1}
+current = {"proc": None, "stopped": False}   # the running command, for the Stop button
 
 
 def log(msg):
@@ -129,9 +130,39 @@ def log(msg):
         state["log"].append(msg)
 
 
+def kill_group(proc):
+    """Stop a command and everything it started (mpirun and its ranks)."""
+    import signal
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(proc.pid, sig)
+        except (ProcessLookupError, PermissionError):
+            return
+        try:
+            proc.wait(timeout=3)
+            return
+        except subprocess.TimeoutExpired:
+            pass
+
+
 def sh(cmd, timeout):
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-    return p.returncode, p.stdout, p.stderr
+    """Run a command in its own process group; a timeout or Stop kills the group.
+    Returns (code, stdout, stderr); code is -1 on timeout and -2 when stopped."""
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            start_new_session=True)
+    current["proc"] = proc
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        code = proc.returncode
+    except subprocess.TimeoutExpired:
+        kill_group(proc)
+        out, err = proc.communicate()
+        code, err = -1, (err or "") + f"\nno answer within {timeout} s (stopped)"
+    finally:
+        current["proc"] = None
+    if current["stopped"]:
+        code, err = -2, "stopped by the Stop button"
+    return code, out or "", err or ""
 
 
 def steps_for(n, mode, value):
@@ -159,46 +190,49 @@ def estimate(n, p, mode, value):
 
 def check_cluster():
     try:
-        log("== Where MPI places the ranks")
-        p = min(max(len(HOSTS), 1), SLOTS) if not args.local else 2
-        code, out, err = sh(mpirun_prefix(p) + ["hostname"], timeout=60)
-        names = sorted(out.split())
-        placement = {h: names.count(h) for h in dict.fromkeys(names)}
-        log("   " + ", ".join(f"{h} x{c}" for h, c in placement.items()) if code == 0
-            else "   mpirun failed: " + (err.strip().splitlines() or ["?"])[-1])
-        pings = []
         me = socket.gethostname()
         mine = {me.lower(), "heat-" + me.lower()}
         others = [h for h in HOSTS if h.lower() not in mine]
-        if others:
-            log("== Tailscale ping to the other VMs")
+        pings = []
 
         def ping(h):
             try:
-                c, o, e = sh(["tailscale", "ping", "--c", "1", "--timeout", "5s", h], timeout=15)
+                c, o, e = sh(["tailscale", "ping", "--c", "1", "--timeout", "5s", h], timeout=12)
                 text = (o + e).strip().splitlines()
                 last = text[-1] if text else ""
                 m = re.search(r"via (\S+) in ([\d.]+)ms", last)
                 if m:
-                    via = m.group(1)
                     return {"host": h, "ok": True, "ms": float(m.group(2)),
-                            "path": "DERP relay" if "DERP" in last else "direct", "via": via}
+                            "path": "DERP relay" if "DERP" in last else "direct"}
                 return {"host": h, "ok": False, "msg": last or "no answer"}
-            except (OSError, subprocess.TimeoutExpired) as ex:
+            except OSError as ex:
                 return {"host": h, "ok": False, "msg": str(ex)}
 
-        threads, results = [], [None] * len(others)
-        for i, h in enumerate(others):
-            t = threading.Thread(target=lambda i=i, h=h: results.__setitem__(i, ping(h)))
-            t.start(); threads.append(t)
-        for t in threads:
-            t.join()
-        for r in results:
-            pings.append(r)
-            log(f"   {r['host']}: " + (f"{r['path']} {r['ms']:.0f} ms" if r["ok"] else r["msg"]))
+        if others:
+            log("== Tailscale ping to the other VMs")
+            for h in others:          # one after the other: sh() tracks one process
+                r = ping(h)
+                pings.append(r)
+                log(f"   {h}: " + (f"{r['path']} {r['ms']:.0f} ms" if r["ok"] else "NO ANSWER (" + r["msg"] + ")"))
+                if current["stopped"]:
+                    break
+        down = [r["host"] for r in pings if not r["ok"]]
+        placement, code = {}, 1
+        if down:
+            log("   Not starting MPI: " + ", ".join(down) + " did not answer. Start that VM (and Tailscale on it), then check again.")
+        elif not current["stopped"]:
+            log("== Where MPI places the ranks")
+            p = min(max(len(HOSTS), 1), SLOTS) if not args.local else 2
+            code, out, err = sh(mpirun_prefix(p) + ["hostname"], timeout=20)
+            names = sorted(out.split())
+            placement = {h: names.count(h) for h in dict.fromkeys(names)}
+            log("   " + ", ".join(f"{h} x{c}" for h, c in placement.items()) if code == 0
+                else "   mpirun failed: " + (err.strip().splitlines() or ["?"])[-1])
         with state_lock:
-            state["cluster"] = {"placement": placement, "mpirun_ok": code == 0,
+            state["cluster"] = {"placement": placement, "mpirun_ok": code == 0, "down": down,
                                 "pings": pings, "launcher": me, "at": time.strftime("%H:%M:%S")}
+    except Exception as ex:
+        log(f"   ERROR: {ex}")
     finally:
         with state_lock:
             state["busy"] = False
@@ -212,6 +246,8 @@ def run_demo(n, p, decomp, mode, value):
         common = ["--N", str(n), "--r", str(R)] + time_opt
         cases = []
         for case in ("1", "2"):
+            if current["stopped"]:
+                break
             ser = f"{OUT}/run{rid}_case{case}_serial.bin"
             par = f"{OUT}/run{rid}_case{case}_{decomp}.bin"
             cmd = mpirun_prefix(p) + ["./heat", "--case", case] + common + ["--decomp", decomp, "--out", par]
@@ -221,7 +257,7 @@ def run_demo(n, p, decomp, mode, value):
             code, out, err = sh(cmd, timeout=900)
             wall = time.time() - t0
             if code != 0:
-                log("   FAILED: " + (err.strip().splitlines() or ["(no message)"])[-1])
+                log("   STOPPED" if code == -2 else "   FAILED: " + (err.strip().splitlines() or ["(no message)"])[-1])
                 cases.append({"case": case, "ok": False, "error": err.strip()[-400:]})
                 continue
             kv = parse_kv(out.strip().splitlines()[-1])
@@ -260,6 +296,7 @@ def start(kind, target, *a):
             if state["busy"]:
                 return False
             state.update(busy=True, kind=kind, log=[], started=time.time())
+            current["stopped"] = False
         threading.Thread(target=target, args=a, daemon=True).start()
         return True
     finally:
@@ -335,6 +372,16 @@ class Handler(BaseHTTPRequestHandler):
             req = json.loads(body or b"{}")
         except ValueError:
             req = {}
+        if u.path == "/api/stop":
+            with state_lock:
+                busy = state["busy"]
+            if busy:
+                current["stopped"] = True
+                proc = current["proc"]
+                if proc:
+                    threading.Thread(target=kill_group, args=(proc,), daemon=True).start()
+                log("   Stop requested.")
+            return self.send(200, json.dumps({"stopping": busy}))
         if u.path == "/api/check":
             ok = start("check", check_cluster)
             return self.send(200 if ok else 409, json.dumps({"started": ok}))
@@ -385,6 +432,7 @@ button{font:inherit;font-weight:600;border:0;border-radius:10px;cursor:pointer}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg button{background:transparent;color:var(--mute);padding:6px 14px;border-radius:7px;font-size:14px}
 .seg button.on{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--blue)}
+.stop{background:#5a1f1b;border-color:#a8433b;padding:10px 18px;font-size:15px}
 .run{background:var(--accent);color:#1b1206;padding:10px 26px;font-size:16px;border-radius:11px}
 .side{display:flex;flex-direction:column;gap:6px;margin-left:auto;align-items:flex-end}
 .est{font-size:13px;color:var(--mute)}.est b{color:var(--ink)}.err{color:var(--bad);font-size:13px}
@@ -428,7 +476,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{max-height:170px
  <div class="f"><label>Stop at</label><div class="seg" id="modeSeg"><button data-v="T" class="on">Time T</button><button data-v="steps">Steps</button></div></div>
  <div class="f"><label id="valueLbl">T</label><input id="value" value="0.01"></div>
  <div class="side"><div class="est" id="est"></div><div class="err" id="err"></div>
-  <button class="run" id="runBtn" onclick="run()">Run Cases 1 and 2</button></div>
+  <div style="display:flex;gap:8px"><button class="btn stop" id="stopBtn" onclick="stopRun()" style="display:none">Stop</button>
+  <button class="run" id="runBtn" onclick="run()">Run Cases 1 and 2</button></div></div>
  <div class="presets" style="width:100%">Quick:
   <button class="btn" onclick="preset(64,3,'blocks','T','0.01')">N 64 · P 3 · blocks</button>
   <button class="btn" onclick="preset(64,3,'strips','T','0.01')">N 64 · P 3 · strips</button>
@@ -463,6 +512,7 @@ function seg(id,cb){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$
 function setSeg(id,v){$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));}
 seg('decompSeg',v=>decomp=v);seg('modeSeg',v=>{mode=v;$('valueLbl').textContent=v=='T'?'T':'Steps';});
 for(const k of [1,2]){const lg=$('lg'+k);lg.width=200;lg.height=1;const c=lg.getContext('2d');for(let x=0;x<200;x++){const [r,g,b]=cmap(x/199);c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(x,0,1,1);}}
+async function stopRun(){await j('/api/stop',{method:'POST'});poll();}
 async function check(){$('err').textContent='';const [c]=await j('/api/check',{method:'POST'});if(c==409)$('err').textContent='Busy: wait for the current run.';poll();}
 function preset(n,p,d,m,v){$('N').value=n;$('P').value=p;decomp=d;mode=m;setSeg('decompSeg',d);setSeg('modeSeg',m);$('valueLbl').textContent=m=='T'?'T':'Steps';$('value').value=v;est();}
 async function est(){const q=`N=${$('N').value}&P=${$('P').value}&mode=${mode}&value=${$('value').value}`;const [c,e]=await j('/api/estimate?'+q);
@@ -476,7 +526,8 @@ function renderCluster(s){const cl=s.cluster;let h='';
  if(!cl){h=`<span class="chip mute">${s.local?'rehearsal: one machine':s.hosts.join(' · ')+' · '+s.slots+' slots'}</span>`;}
  else{for(const [k,v] of Object.entries(cl.placement))h+=`<span class="chip"><b>${k}</b> · ${v} rank${v>1?'s':''}</span>`;
   for(const p of cl.pings)h+=p.ok?`<span class="chip ${p.path=='direct'?'ok':'bad'}">→ ${p.host} <i>${p.path}</i> ${p.ms.toFixed(0)} ms</span>`:`<span class="chip bad">→ ${p.host} <i>no answer</i></span>`;
-  if(!cl.mpirun_ok)h+='<span class="chip bad"><i>mpirun failed</i></span>';}
+  if(cl.down&&cl.down.length)h+=`<span class="chip bad"><i>${cl.down.join(', ')} not answering</i></span>`;
+  else if(!cl.mpirun_ok)h+='<span class="chip bad"><i>mpirun failed: see Progress</i></span>';}
  $('cluster').innerHTML=h;}
 async function drawField(name,k){const [c,f]=await j('/api/field?name='+encodeURIComponent(name));if(c!=200)return;
  const rows=f.rows,h=rows.length,w=rows[0].length,hi=Math.max(1,f.max),canvas=$('cv'+k);canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d'),img=ctx.createImageData(w,h);
@@ -486,7 +537,7 @@ async function drawField(name,k){const [c,f]=await j('/api/field?name='+encodeUR
   if(rows[y]&&rows[y][x]!==undefined)$('hover').textContent=`Case ${k}: x = ${(x*f.sampled/f.N).toFixed(3)}, y = ${(y*f.sampled/f.N).toFixed(3)}, u = ${rows[y][x].toFixed(4)}`;};
  canvas.onmouseleave=()=>$('hover').textContent='';}
 function renderResult(r){if(!r)return;for(const c of r.cases){const k=c.case,b=$('b'+k);
-  if(!c.ok){b.className='badge badb';b.textContent='failed';$('s'+k).innerHTML=`<div class="note" style="color:var(--bad)">${(c.error||'').replace(/</g,'&lt;')}</div>`;continue;}
+  if(!c.ok){const st=(c.error||'').includes('stopped');b.className='badge '+(st?'wait':'badb');b.textContent=st?'stopped':'failed';$('s'+k).innerHTML=`<div class="note" style="color:var(--bad)">${(c.error||'').replace(/</g,'&lt;')}</div>`;continue;}
   const kv=c.kv,spread=Math.sqrt(4*kv.T);b.className='badge '+(c.identical?'good':'badb');b.textContent=c.identical?'✓ bit-identical to serial':'differs from serial';
   $('s'+k).innerHTML=`<div class="stats"><div class="stat"><small>steps</small><b>${kv.steps}</b></div><div class="stat"><small>total</small><b>${fmt(kv.t_total)} s</b></div>
    <div class="stat"><small>compute</small><b>${fmt(kv.t_comp)} s</b></div><div class="stat"><small>communicate</small><b>${fmt(kv.t_comm)} s</b></div></div>
@@ -498,7 +549,8 @@ function renderHistory(hs){if(!hs.length)return;let h='<table><tr><th>#</th><th>
  $('history').innerHTML=h+'</table>';}
 async function poll(){const [,s]=await j('/api/state');S=s;$('P').max=s.slots;
  $('log').textContent=(s.log.length?s.log.join('\n'):'Ready. Check the cluster, then run.')+(s.busy?`\n… running, ${s.elapsed} s`:'');$('log').scrollTop=1e9;
- $('runBtn').disabled=$('checkBtn').disabled=s.busy;renderCluster(s);
+ $('runBtn').disabled=$('checkBtn').disabled=s.busy;$('stopBtn').style.display=s.busy?'':'none';
+ if(!s.busy)for(const k of [1,2])if($('b'+k).textContent=='running…'){$('b'+k).className='badge wait';$('b'+k).textContent=s.result?$('b'+k).dataset.prev||'not run':'not run';}renderCluster(s);
  if(s.result&&s.result.id!=lastResult){lastResult=s.result.id;renderResult(s.result);}renderHistory(s.history);
  if(s.busy||busyBefore)setTimeout(poll,700);busyBefore=s.busy;if(!s.busy)est();}
 async function ctx(){const [,c]=await j('/api/context');let h='<table><tr><th>Link</th><th>Latency</th><th>Bandwidth</th></tr>';
