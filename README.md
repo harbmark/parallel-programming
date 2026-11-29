@@ -566,10 +566,11 @@ repeated VM freezes and guest kernel scheduling stalls.
 
 - Distributed experiments use 50 timesteps rather than 500.
 - Distributed process counts are limited to P=1,2,4,6.
-- P=8 and P=12 were excluded from the final experimental
-  plan because the reconfigured cluster provides only six
-  vCPUs in total. Oversubscription was deliberately avoided
-  to preserve stability and meaningful performance measurements.
+- P=8 and P=12 were part of the original plan (12 slots) but
+  were not completed. After repeated VM freezes the team
+  limited each VM to two MPI ranks (6 slots in total), so
+  P=6 is the largest tested process count. Oversubscription
+  was avoided.
 - docs/hosts_safe limits each VM to two MPI ranks.
 - Most strong scaling measurements used four allocated vCPUs
   per VM, with at most two MPI ranks per VM.
