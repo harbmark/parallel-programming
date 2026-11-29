@@ -566,11 +566,10 @@ repeated VM freezes and guest kernel scheduling stalls.
 
 - Distributed experiments use 50 timesteps rather than 500.
 - Distributed process counts are limited to P=1,2,4,6.
-- P=8 and P=12 were part of the original plan (12 slots) but
-  were not completed. After repeated VM freezes the team
-  limited each VM to two MPI ranks (6 slots in total), so
-  P=6 is the largest tested process count. Oversubscription
-  was avoided.
+- The cluster used for the study has 6 slots (`docs/hosts_safe`: two MPI
+  ranks per VM), so P=6 is the full cluster. P=8 and P=12 belonged to
+  the original 12-slot plan (`docs/hosts`, four slots per VM) and were
+  not run. Oversubscription was avoided.
 - docs/hosts_safe limits each VM to two MPI ranks.
 - Most strong scaling measurements used four allocated vCPUs
   per VM, with at most two MPI ranks per VM.
@@ -606,3 +605,11 @@ bandwidth benchmark.
 
 See part0/METHODOLOGY.md for the original six-configuration
 measurement methodology.
+
+## Part 5 (GPU)
+
+Part 5 was not attempted because one team member (Maroun) has no GPU.
+
+## Background-notes solutions
+
+`solutions/solutions.pdf` contains the solutions to the background notes. `solutions/numerics.py` produces the numbers used in it (run `python3 solutions/numerics.py`).
