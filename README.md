@@ -613,3 +613,9 @@ Part 5 was not attempted because one team member (Maroun) has no GPU.
 ## Background-notes solutions
 
 `solutions/solutions.pdf` contains the solutions to the background notes. `solutions/numerics.py` produces the numbers used in it (run `python3 solutions/numerics.py`).
+
+## Team contributions
+
+- Mark Harb: Parts 2 and 3 (strips and blocks MPI solvers and their correctness tests) and the first part of Part 4 (serial baselines, single-VM strong scaling, cross-VM runner script, first cross-VM runs).
+- Matheos: Parts 0 and 1 (cluster and network measurement, serial solver, convergence study) and the rest of Part 4 (cross-VM runs, analysis, performance model, plots, FINDINGS.md).
+- Maroun: presentation slides, PDF deliverables and the 2-page summary; his VM was the third cluster node.
