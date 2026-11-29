@@ -668,7 +668,38 @@ Part 5 was not attempted. The nodes are VirtualBox VMs, which cannot use the hos
 - Matheos: Parts 0 and 1 (cluster and network measurement, serial solver, convergence study) and the rest of Part 4 (cross-VM runs, analysis, performance model, plots, FINDINGS.md).
 - Maroun: presentation slides, PDF deliverables and the 2-page summary; his VM was the third cluster node.
 
-## Live demo: heat map
-`./demo.sh [N] [P] [strips|blocks] [T]` (defaults 64 3 blocks 0.01) runs Cases 1 and 2 across
-the VMs, checks both against the serial program with `cmp`, and plots the heat maps with
-`part1/scripts/plot_field.py`. For large N use a fixed step count, e.g. `STEPS=100 ./demo.sh 128 3`.
+## Live demo (one command)
+
+On the launching VM (for example `mark`), from `~/heat-mpi`:
+
+```
+./demo.sh
+```
+
+This builds the programs if needed and starts a small web dashboard
+(`demo/dashboard.py`, Python standard library only) on port 8000. The VMs
+have no desktop, so open it in the laptop's browser:
+
+1. One-time setup in VirtualBox, on the launching VM: Settings, Network,
+   Adapter 1 (NAT), Advanced, Port Forwarding, add TCP, host IP 127.0.0.1,
+   host port 8000, guest port 8000.
+2. Open http://localhost:8000 on the laptop.
+
+From the page:
+
+- **Check cluster**: where MPI places the ranks (`docs/hosts_safe`, one per VM
+  first) and a Tailscale ping to each other VM (direct or DERP, round trip).
+- **Run on the cluster**: Cases 1 and 2 with `mpirun ... ./heat --decomp
+  strips|blocks`, the serial program with the same options, a bit-for-bit
+  comparison of the two output files, both heat maps (hover for values) and
+  the timings with the communication share. Every run is listed in a table.
+- **Change N, P or the decomposition on request**: the form and the preset
+  buttons. Each run shows a time estimate first; runs estimated above 150 s
+  are refused unless "run anyway" is ticked. With `--T 0.01` the number of
+  steps grows with N squared, so for large N use a fixed step count (preset
+  "N 1024 · 100 steps", about 30 s).
+
+The exact `mpirun` commands and their output appear on the page and in the
+terminal. A typical 5-minute demo: check the cluster (10 s), run N = 64,
+P = 3, blocks (about 45 s), explain, then one or two requested changes.
+`./demo.sh --local` rehearses on one machine without the cluster.
