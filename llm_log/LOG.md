@@ -5,7 +5,7 @@ Format per entry: date/time, team member, tool and model, prompt, response, file
 ## Session register
 | Member | Tool | Model | Where the full transcript is kept |
 |---|---|---|---|
-| Mark | Claude (chat, claude.ai) | Claude Sonnet 5.5 | llm_log/mark/ (exported chat transcripts, per part) |
+| Mark | Claude (chat, claude.ai) | Claude Sonnet 5.5 | llm_log_full.zip, sent to the instructor (see "Full transcripts") |
 
 ## Entry: Part 2 (MPI 1D strips) - verification, tests, README, report material
 
@@ -14,7 +14,7 @@ Format per entry: date/time, team member, tool and model, prompt, response, file
 - Tool and model: Claude (claude.ai chat), Claude Sonnet 5.5
 - Purpose: audit of Matheos's strips solver, correctness and cross-VM test scripts,
   README Part 2 section, deadlock paragraph, strip decomposition figure, repo layout
-- Full prompts and responses: llm_log/mark/part2_chat_mark.md
+- Full prompts and responses: in llm_log_full.zip (sent to the instructor)
 - Files created or modified with Claude's help (whole files):
   part2/scripts/run_correctness.sh, part2/scripts/run_crossvm.sh, README.md,
   docs/report/deadlock.md, docs/report/strip_decomposition.svg, docs/hosts,
